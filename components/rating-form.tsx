@@ -1,0 +1,5 @@
+"use client";
+import { useState } from "react";
+import type { ChangeEvent } from "react";
+import { Star } from "lucide-react";
+export function RatingForm({mediaId}:{mediaId:string}){const [rating,setRating]=useState(8);const [message,setMessage]=useState("");const [busy,setBusy]=useState(false);async function save(){setBusy(true);setMessage("");try{const res=await fetch(`/api/user/ratings/${mediaId}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({rating})});const data=await res.json();if(!res.ok)throw new Error(data.error);setMessage("Your rating has been saved.");}catch(e){setMessage(e instanceof Error?e.message:"Sign in to rate this title.");}finally{setBusy(false);}}return <div className="rating-form"><label>Your rating <select value={rating} onChange={(e: ChangeEvent<HTMLSelectElement>)=>setRating(Number(e.target.value))}>{Array.from({length:10},(_,i)=><option value={i+1} key={i}>{i+1} / 10</option>)}</select></label><button className="button button-outline" onClick={save} disabled={busy}><Star size={15}/> Rate</button>{message?<small>{message}</small>:null}</div>}

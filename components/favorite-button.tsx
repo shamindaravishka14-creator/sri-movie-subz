@@ -1,0 +1,4 @@
+"use client";
+import { useState } from "react";
+import { Heart } from "lucide-react";
+export function FavoriteButton({mediaId,initialSaved=false}:{mediaId:string;initialSaved?:boolean}){const [saved,setSaved]=useState(initialSaved);const [busy,setBusy]=useState(false);const [message,setMessage]=useState("");async function toggle(){setBusy(true);setMessage("");try{const res=await fetch(`/api/user/favorites/${mediaId}`,{method:saved?"DELETE":"POST"});const data=await res.json();if(!res.ok)throw new Error(data.error);setSaved(!saved);}catch(e){setMessage(e instanceof Error?e.message:"Sign in to save this title.");}finally{setBusy(false);}}return <div className="favorite-wrap"><button className={`button ${saved?"button-primary":"button-outline"}`} onClick={toggle} disabled={busy}><Heart size={16} fill={saved?"currentColor":"none"}/>{saved?"Saved to My List":"Add to My List"}</button>{message?<small>{message}</small>:null}</div>}
