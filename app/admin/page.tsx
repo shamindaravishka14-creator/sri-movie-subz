@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Film, Tv, Captions, Inbox, ArrowUpRight, CloudDownload, ShieldCheck } from "lucide-react";
+import { Film, Tv, Captions, ArrowUpRight, CloudDownload, ShieldCheck } from "lucide-react";
 import { readSession } from "@/lib/auth";
 import { databaseReady, query } from "@/lib/db";
 import { AdminShell } from "@/components/admin-shell";
@@ -30,20 +30,19 @@ export default async function AdminHome() {
     );
   }
 
-  let stats = { movies: 0, tv: 0, links: 0, requests: 0 };
+  let stats = { movies: 0, tv: 0, links: 0 };
   let recent: RecentItem[] = [];
   let dbError = "";
 
   if (databaseReady()) {
     try {
-      const counts = await query<{ movies: string; tv: string; links: string; requests: string }>(
-        "SELECT (SELECT COUNT(*) FROM media WHERE type='movie') AS movies,(SELECT COUNT(*) FROM media WHERE type='tv') AS tv,(SELECT COUNT(*) FROM media_links) AS links,(SELECT COUNT(*) FROM media_requests WHERE status='pending') AS requests"
+      const counts = await query<{ movies: string; tv: string; links: string }>(
+        "SELECT (SELECT COUNT(*) FROM media WHERE type='movie') AS movies,(SELECT COUNT(*) FROM media WHERE type='tv') AS tv,(SELECT COUNT(*) FROM media_links) AS links"
       );
       stats = {
         movies: Number(counts[0]?.movies || 0),
         tv: Number(counts[0]?.tv || 0),
         links: Number(counts[0]?.links || 0),
-        requests: Number(counts[0]?.requests || 0),
       };
       recent = await query<RecentItem>(
         "SELECT id,title,type,created_at FROM media ORDER BY created_at DESC LIMIT 6"
@@ -74,7 +73,6 @@ export default async function AdminHome() {
         <div className="stat-card"><span><Film size={18} /> Movies</span><strong>{stats.movies}</strong><small>In your library</small></div>
         <div className="stat-card"><span><Tv size={18} /> TV Shows</span><strong>{stats.tv}</strong><small>Series in your library</small></div>
         <div className="stat-card"><span><Captions size={18} /> Media links</span><strong>{stats.links}</strong><small>Subtitles and video links</small></div>
-        <div className="stat-card"><span><Inbox size={18} /> Pending requests</span><strong>{stats.requests}</strong><small>Waiting for review</small></div>
       </div>
       <div className="admin-content-grid">
         <section className="panel">
@@ -100,7 +98,6 @@ export default async function AdminHome() {
           <h2>What do you want to do?</h2>
           <Link href="/admin/import"><CloudDownload size={17} /> Import a movie or TV show</Link>
           <Link href="/admin/media"><Film size={17} /> Manage media and links</Link>
-          <Link href="/admin/requests"><Inbox size={17} /> Review user requests</Link>
           <Link href="/admin/settings"><ArrowUpRight size={17} /> Edit website details</Link>
         </section>
       </div>
