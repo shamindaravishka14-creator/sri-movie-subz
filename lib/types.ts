@@ -34,7 +34,7 @@ export type MediaLink = {
   media_id: string;
   kind: "subtitle" | "video" | "trailer" | "external";
   label: string;
-  url: string;
+  url: string | null;
   language: string | null;
   quality: string | null;
   server_name: string | null;
