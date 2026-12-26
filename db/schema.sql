@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS media_links (
   media_id UUID NOT NULL REFERENCES media(id) ON DELETE CASCADE,
   kind TEXT NOT NULL CHECK (kind IN ('subtitle','video','trailer','external')),
   label TEXT NOT NULL,
-  url TEXT NOT NULL,
+  url TEXT,
   language TEXT,
   quality TEXT,
   server_name TEXT,
