@@ -11,7 +11,7 @@ export async function SiteHeader() {
         <div className="header-inner">
           <Link href="/" className="brand"><span className="brand-icon"><Film size={19} /></span><span>{settings.site_name || "SRI MOVIE CAFE"}<small>THE CINEMA EXPERIENCE</small></span></Link>
           <nav className="main-nav">
-            <Link href="/">Home</Link><Link href="/movies">Movies</Link><Link href="/tvshows">TV Shows</Link><Link href="/trending">Trending</Link><Link href="/top-imdb">Top IMDb</Link><Link href="/ratings">Ratings</Link><Link href="/requests">Requests</Link>
+            <Link href="/">Home</Link><Link href="/movies">Movies</Link><Link href="/tvshows">TV Shows</Link><Link href="/top-imdb">Top IMDb</Link><Link href="/ratings">Ratings</Link><Link href="/requests">Requests</Link>
           </nav>
           <div className="header-actions">
             <form action="/search" className="header-search"><input name="q" placeholder="Search titles..." aria-label="Search titles"/><button aria-label="Search"><Search size={17}/></button></form>
