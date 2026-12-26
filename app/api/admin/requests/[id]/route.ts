@@ -18,3 +18,12 @@ export async function PATCH(request: NextRequest, context: Context) {
     return NextResponse.json({ ok: true, imported });
   } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to update request." }, { status: 500 }); }
 }
+export async function DELETE(_request: NextRequest, context: Context) {
+  if (!(await readSession("admin"))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  const { id } = await context.params;
+  try {
+    const rows = await query<{ id: string }>("DELETE FROM media_requests WHERE id=$1 RETURNING id", [id]);
+    if (!rows[0]) return NextResponse.json({ error: "Request not found." }, { status: 404 });
+    return NextResponse.json({ ok: true });
+  } catch (error) { return NextResponse.json({ error: error instanceof Error ? error.message : "Unable to delete request." }, { status: 500 }); }
+}
