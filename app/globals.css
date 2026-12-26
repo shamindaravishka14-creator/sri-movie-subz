@@ -235,3 +235,81 @@ body:has(.admin-layout) .site-main {
     justify-self: start;
   }
 }
+
+
+/* Admin workspace responsive refinement */
+body:has(.admin-layout) .site-header,
+body:has(.admin-layout) .site-footer { display:none; }
+body:has(.admin-layout) .site-main { min-height:100vh; }
+.admin-layout { width:100%; max-width:none; min-width:0; }
+.admin-sidebar { position:sticky; top:0; align-self:start; height:100vh; min-height:100vh; overflow-y:auto; }
+.admin-main { min-width:0; overflow-x:hidden; }
+.admin-main > * { min-width:0; }
+.admin-topline > div { min-width:0; }
+.admin-topline h1 { overflow-wrap:anywhere; }
+.panel, .stat-card { min-width:0; }
+.responsive-table { max-width:100%; -webkit-overflow-scrolling:touch; }
+.admin-recent strong { min-width:0; overflow-wrap:anywhere; }
+.admin-sidebar nav a { transition:background .18s ease,color .18s ease; }
+.admin-sidebar nav a[aria-current="page"] { color:var(--gold-2); background:rgba(230,184,92,.09); }
+.admin-main input, .admin-main select, .admin-main textarea, .admin-main button { max-width:100%; }
+@media (max-width: 900px) {
+  .admin-layout { grid-template-columns:190px minmax(0,1fr); }
+  .admin-sidebar { position:sticky; top:0; height:100vh; min-height:100vh; }
+  .admin-main { padding:24px 18px 48px; }
+}
+@media (max-width: 650px) {
+  body:has(.admin-layout) { overflow-x:hidden; }
+  .admin-layout { display:flex; flex-direction:column; min-height:100vh; }
+  .admin-sidebar { position:sticky; top:0; z-index:50; width:100%; height:auto; min-height:0; padding:10px 12px 8px; border-right:0; border-bottom:1px solid var(--line); background:rgba(11,16,24,.97); backdrop-filter:blur(16px); }
+  .admin-brand { padding:0 3px 9px; font-size:11px; }
+  .admin-brand .brand-icon { flex:0 0 30px; width:30px; height:30px; }
+  .admin-sidebar nav { display:flex; flex-direction:row; gap:6px; width:100%; overflow-x:auto; overflow-y:hidden; scrollbar-width:thin; padding:2px 0 5px; }
+  .admin-sidebar nav a { flex:0 0 auto; white-space:nowrap; gap:7px; padding:8px 10px; border:1px solid rgba(255,255,255,.06); border-radius:8px; font-size:10px; }
+  .admin-sidebar nav a svg { width:14px; height:14px; }
+  .sidebar-bottom { display:none; }
+  .admin-main { width:100%; padding:20px 13px 38px; }
+  .admin-topline { gap:12px; margin-bottom:19px; }
+  .admin-topline h1 { font-size:25px; line-height:1.2; }
+  .admin-topline p { font-size:10px; }
+  .admin-topline > .button, .admin-topline a.button { align-self:flex-start; }
+  .stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .stat-card { padding:12px; }
+  .stat-card span { font-size:9px; gap:6px; }
+  .stat-card strong { font-size:24px; }
+  .stat-card small { font-size:8px; }
+  .admin-content-grid { grid-template-columns:minmax(0,1fr); gap:11px; }
+  .panel { padding:14px; border-radius:11px; }
+  .panel-heading { flex-wrap:wrap; }
+  .panel-heading h2, .quick-panel h2 { font-size:15px; }
+  .admin-recent > div { grid-template-columns:45px minmax(0,1fr) auto; gap:7px; }
+  .admin-recent strong { font-size:10px; }
+  .admin-recent small { display:none; }
+  .admin-recent a { font-size:9px; }
+  .quick-panel > a { padding:10px; }
+  .admin-media-tools, .link-manager { display:flex; flex-direction:column; gap:11px; }
+  .admin-media-tools > *, .link-manager > * { width:100%; min-width:0; }
+  .link-form .form-two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .request-row { grid-template-columns:minmax(0,1fr) auto; gap:8px; }
+  .request-row > div:first-child { min-width:0; overflow-wrap:anywhere; }
+  .request-actions { grid-column:1/-1; justify-content:flex-end; }
+  .tmdb-result { grid-template-columns:42px minmax(0,1fr); gap:9px; }
+  .tmdb-result .button { grid-column:2; justify-self:start; }
+  .search-row { display:flex; flex-direction:column; }
+  .search-row .button { align-self:flex-start; }
+  .manual-id-row { grid-template-columns:minmax(0,1fr) 88px auto; gap:6px; }
+  .manual-id-row span { grid-column:1/-1; }
+  .settings-form, .link-form, .media-edit-form { width:100%; }
+  .settings-form input, .settings-form textarea, .link-form input, .link-form select,
+  .media-edit-form input:not([type=checkbox]), .media-edit-form textarea, .media-edit-form select { min-width:0; }
+  .admin-table-panel { padding:0; }
+  .responsive-table { overflow-x:auto; }
+  table { min-width:620px; }
+}
+@media (max-width: 380px) {
+  .admin-main { padding-left:10px; padding-right:10px; }
+  .admin-sidebar { padding-left:9px; padding-right:9px; }
+  .admin-sidebar nav a { padding:7px 8px; font-size:9px; }
+  .stat-card { padding:10px; }
+  .stat-card strong { font-size:21px; }
+}
