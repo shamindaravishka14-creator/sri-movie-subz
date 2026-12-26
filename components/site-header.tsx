@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Film, Search, UserCircle2 } from "lucide-react";
+import { Film, Search } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
 
 export async function SiteHeader() {
@@ -15,7 +15,6 @@ export async function SiteHeader() {
           </nav>
           <div className="header-actions">
             <form action="/search" className="header-search"><input name="q" placeholder="Search titles..." aria-label="Search titles"/><button aria-label="Search"><Search size={17}/></button></form>
-            <Link href="/login" className="account-link" aria-label="Account"><UserCircle2 size={21}/></Link>
           </div>
         </div>
       </header>
