@@ -14,6 +14,6 @@ export default async function HomePage() {
       <div className="hero-mark">SMC<span>+</span></div>
     </section>
     {!hero && !data.movies.length && !data.tv.length ? <div className="setup-notice"><strong>Our catalogue is being prepared</strong><span>Please check back soon for the latest movies and TV shows.</span></div> : null}
-    <div className="home-content"><MediaSection title="Trending Now" eyebrow="WHAT'S HOT" items={data.trending} href="/trending"/><MediaSection title="Latest Movies" eyebrow="FRESH FROM THE BIG SCREEN" items={data.movies} href="/movies"/><MediaSection title="Popular TV Shows" eyebrow="BINGE-WORTHY SERIES" items={data.tv} href="/tvshows"/></div>
+    <div className="home-content"><MediaSection title="Latest Movies" eyebrow="FRESH FROM THE BIG SCREEN" items={data.movies} href="/movies"/><MediaSection title="Popular TV Shows" eyebrow="BINGE-WORTHY SERIES" items={data.tv} href="/tvshows"/></div>
   </>;
 }
