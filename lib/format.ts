@@ -24,7 +24,8 @@ export function mediaPath(media: Pick<Media, "type" | "slug">) {
   return `/${base}/${media.slug}`;
 }
 
-export function safeExternalUrl(value: string) {
+export function safeExternalUrl(value: string | null | undefined) {
+  if (!value) return null;
   try {
     const url = new URL(value);
     return ["http:", "https:"].includes(url.protocol) ? url.toString() : null;
