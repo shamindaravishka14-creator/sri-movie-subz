@@ -15,7 +15,7 @@ export async function SiteHeader() {
           </nav>
           <div className="header-actions">
             <form action="/search" className="header-search"><input name="q" placeholder="Search titles..." aria-label="Search titles"/><button aria-label="Search"><Search size={17}/></button></form>
-            <Link href="/account" className="account-link" aria-label="Account"><UserCircle2 size={21}/></Link>
+            <Link href="/login" className="account-link" aria-label="Account"><UserCircle2 size={21}/></Link>
           </div>
         </div>
       </header>
