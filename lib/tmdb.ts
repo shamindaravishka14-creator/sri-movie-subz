@@ -169,12 +169,12 @@ export async function backfillExistingMovies(offset = 0, batchSize = 5) {
   for (const movie of rows) {
     try {
       const cleanTitle = (movie.original_title || movie.title)
-        .replace(/\\s*\\(\\d{4}\\)\\s*සිංහල උපසිරැසි\\s*$/, "")
+        .replace(/\s*\\(\d{4}\\)\s*සිංහල උපසිරැසි\s*$/, "")
         .trim();
       const year = movie.release_date?.slice(0, 4);
       const title = `${cleanTitle}${year ? ` (${year})` : ""} සිංහල උපසිරැසි`;
       let overview = movie.overview || "";
-      if (overview && !/[\\u0D80-\\u0DFF]/.test(overview)) {
+      if (overview && !/[\u0D80-\u0DFF]/.test(overview)) {
         try {
           const localized = await tmdbFetch<TmdbDetails>(`/movie/${movie.tmdb_id}`, { language: "si-LK" });
           overview = await translateOverviewToSinhala(overview, localized.overview);
