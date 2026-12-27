@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="180" viewBox="0 0 760 180" role="img" aria-labelledby="title desc">
 <title id="title">SRI MOVIE CAFE</title><desc id="desc">Best Sinhala subtitles free download</desc>
-<style>@import url('https://fonts.googleapis.com/css2?family=Days+One&amp;display=swap');</style>
 <defs>
  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60d7ff"/><stop offset=".48" stop-color="#238bff"/><stop offset="1" stop-color="#3155ef"/></linearGradient>
  <linearGradient id="white" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd9ee"/></linearGradient>
@@ -16,11 +15,11 @@
  <circle cx="70" cy="70" r="7" fill="#eaf8ff"/>
  <path d="M112 112l17 17-25 23-16-17" fill="url(#blue)"/>
 </g>
-<g font-family="'Days One', sans-serif" font-weight="400" letter-spacing="-1.5">
- <text x="164" y="88" font-size="59" fill="url(#white)">SRI</text>
- <text x="285" y="88" font-size="59" fill="url(#blue)">MOVIE</text>
- <text x="510" y="88" font-size="59" fill="url(#white)">CAFE</text>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="53" letter-spacing="0">
+ <text x="164" y="88" fill="url(#white)">𝗦𝗥𝗜</text>
+ <text x="270" y="88" fill="url(#blue)">𝗠𝗢𝗩𝗜𝗘</text>
+ <text x="469" y="88" fill="url(#white)">𝗖𝗔𝗙𝗘</text>
 </g>
 <path d="M166 108H735" stroke="url(#blue)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-<text x="167" y="143" font-family="'Days One', sans-serif" font-size="17" letter-spacing="2.4" fill="#dceaff">BEST SINHALA SUBTITLES FREE DOWNLOAD</text>
+<text x="167" y="143" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="2.4" fill="#dceaff">BEST SINHALA SUBTITLES FREE DOWNLOAD</text>
 </svg>
