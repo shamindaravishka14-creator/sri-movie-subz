@@ -12,7 +12,7 @@ export default async function HomePage() {
     <main className="simple-home">
       <section className="simple-welcome">
         <span className="simple-welcome-label">SRI MOVIE CAFE</span>
-        <h1>Find Sinhala Subtitles <span> بسهولة</span></h1>
+        <h1>Find Sinhala Subtitles <span>in one place</span></h1>
         <p>Search your favourite movies and TV shows, and download the subtitles you need.</p>
         <div className="simple-home-links">
           <Link href="/movies">Browse Movies <ArrowRight size={15} /></Link>
