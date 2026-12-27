@@ -76,15 +76,53 @@ async function upsertMedia(input: {
   return rows[0].id;
 }
 
+async function translateOverviewToSinhala(overview?: string, localizedOverview?: string) {
+  if (localizedOverview?.trim()) return localizedOverview.trim();
+  if (!overview?.trim()) return "";
+  try {
+    const url = new URL("https://translate.googleapis.com/translate_a/single");
+    url.searchParams.set("client", "gtx");
+    url.searchParams.set("sl", "auto");
+    url.searchParams.set("tl", "si");
+    url.searchParams.set("dt", "t");
+    url.searchParams.set("q", overview);
+    const response = await fetch(url, { signal: AbortSignal.timeout(10000), cache: "no-store" });
+    if (!response.ok) throw new Error("Translation service unavailable");
+    const data = await response.json() as unknown;
+    if (Array.isArray(data) && Array.isArray(data[0])) {
+      const translated = (data[0] as unknown[]).map((part) =>
+        Array.isArray(part) && typeof part[0] === "string" ? part[0] : ""
+      ).join("").trim();
+      if (translated) return translated;
+    }
+  } catch (error) {
+    console.error("Sinhala overview translation failed:", error);
+  }
+  return localizedOverview?.trim() || overview;
+}
+
 export async function importTmdbContent(type: "movie" | "tv", tmdbId: number) {
   const details = await tmdbFetch<TmdbDetails>(`/${type === "movie" ? "movie" : "tv"}/${tmdbId}`, {
     append_to_response: "credits,external_ids,videos",
   });
-  const title = details.title || details.name || `TMDB ${tmdbId}`;
+  const originalTitle = details.title || details.name || `TMDB ${tmdbId}`;
+  const year = (details.release_date || details.first_air_date || "").slice(0, 4);
+  const title = type === "movie"
+    ? `${originalTitle}${year ? ` (${year})` : ""} සිංහල උපසිරැසි`
+    : originalTitle;
+  let overview = details.overview || "";
+  if (type === "movie") {
+    try {
+      const localized = await tmdbFetch<TmdbDetails>(`/movie/${tmdbId}`, { language: "si-LK" });
+      overview = await translateOverviewToSinhala(overview, localized.overview);
+    } catch {
+      overview = await translateOverviewToSinhala(overview);
+    }
+  }
   const trailer = details.videos?.results?.find((video) => video.site === "YouTube" && video.type === "Trailer");
   const mediaId = await upsertMedia({
     type, tmdbId, title, originalTitle: details.original_title || details.original_name,
-    overview: details.overview, tagline: details.tagline, posterPath: details.poster_path,
+    overview, tagline: details.tagline, posterPath: details.poster_path,
     backdropPath: details.backdrop_path, releaseDate: details.release_date || details.first_air_date,
     runtime: details.runtime || details.episode_run_time?.[0], voteAverage: details.vote_average,
     voteCount: details.vote_count, popularity: details.popularity,
