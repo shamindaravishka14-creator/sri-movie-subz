@@ -10,7 +10,7 @@ export async function SiteHeader() {
       <header className="site-header">
         <div className="header-inner">
           <Link href="/" className="brand" aria-label="SRI MOVIE CAFE Home">
-            <img src="/sri-movie-cafe-logo.webp" alt="SRI MOVIE CAFE — Best Sinhala Subtitles Free Download" className="brand-logo" />
+            <img src="/sri-movie-cafe-logo.svg" alt="SRI MOVIE CAFE — Best Sinhala Subtitles Free Download" className="brand-logo" />
           </Link>
           <nav className="main-nav">
             <Link href="/">Home</Link><Link href="/movies">Movies</Link><Link href="/tvshows">TV Shows</Link><Link href="/top-imdb">Top IMDb</Link><Link href="/ratings">Ratings</Link><Link href="/requests">Requests</Link>
