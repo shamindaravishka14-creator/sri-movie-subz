@@ -168,7 +168,7 @@ export async function backfillExistingMovies(offset = 0, batchSize = 5) {
   let failed = 0;
   for (const movie of rows) {
     try {
-      const cleanTitle = (movie.original_title || movie.title)
+      const cleanTitle = movie.title
         .replace(/\s*\(\d{4}\)\s*සිංහල උපසිරැසි\s*$/, "")
         .trim();
       const year = movie.release_date?.slice(0, 4);
