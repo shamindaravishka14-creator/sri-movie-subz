@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { getHomeData } from "@/lib/data";
 import { MediaSection } from "@/components/media-section";
 import { HomeHeroSlider } from "@/components/home-hero-slider";
