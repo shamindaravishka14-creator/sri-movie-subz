@@ -9,14 +9,15 @@ export async function getMediaList(type: MediaType, limit = 24, order: "latest" 
 }
 
 export async function getHomeData() {
-  if (!databaseReady()) return { featured: [] as Media[], movies: [] as Media[], tv: [] as Media[] };
+  if (!databaseReady()) return { randomMovies: [] as Media[], featured: [] as Media[], movies: [] as Media[], tv: [] as Media[] };
   try {
-    const [featured, movies, tv] = await Promise.all([
+    const [randomMovies, featured, movies, tv] = await Promise.all([
+      query<Media>("SELECT * FROM media WHERE status='published' AND type='movie' AND backdrop_path IS NOT NULL ORDER BY RANDOM() LIMIT 6"),
       query<Media>("SELECT * FROM media WHERE status='published' AND featured=true ORDER BY updated_at DESC LIMIT 5"),
       getMediaList("movie", 12, "latest"), getMediaList("tv", 12, "latest"),
     ]);
-    return { featured, movies, tv };
-  } catch { return { featured: [] as Media[], movies: [] as Media[], tv: [] as Media[] }; }
+    return { randomMovies, featured, movies, tv };
+  } catch { return { randomMovies: [] as Media[], featured: [] as Media[], movies: [] as Media[], tv: [] as Media[] }; }
 }
 
 export async function getMediaBySlug(type: MediaType, slug: string): Promise<Media | null> {
