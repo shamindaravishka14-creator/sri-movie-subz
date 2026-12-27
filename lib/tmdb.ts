@@ -151,6 +151,54 @@ export async function importTmdbContent(type: "movie" | "tv", tmdbId: number) {
   return { id: mediaId, title, type, tmdbId };
 }
 
+export async function backfillExistingMovies(offset = 0, batchSize = 5) {
+  const rows = await query<{
+    id: string; tmdb_id: number; title: string; original_title: string | null;
+    overview: string | null; release_date: string | null;
+  }>(
+    `SELECT id, tmdb_id, title, original_title, overview, release_date
+     FROM media WHERE type='movie' AND tmdb_id IS NOT NULL
+     ORDER BY created_at ASC, id ASC LIMIT $1 OFFSET $2`,
+    [batchSize, offset],
+  );
+  const totalRows = await query<{ count: string }>(
+    "SELECT COUNT(*)::text AS count FROM media WHERE type='movie' AND tmdb_id IS NOT NULL",
+  );
+  let updated = 0;
+  let failed = 0;
+  for (const movie of rows) {
+    try {
+      const cleanTitle = (movie.original_title || movie.title)
+        .replace(/\\s*\\(\\d{4}\\)\\s*සිංහල උපසිරැසි\\s*$/, "")
+        .trim();
+      const year = movie.release_date?.slice(0, 4);
+      const title = `${cleanTitle}${year ? ` (${year})` : ""} සිංහල උපසිරැසි`;
+      let overview = movie.overview || "";
+      if (overview && !/[\\u0D80-\\u0DFF]/.test(overview)) {
+        try {
+          const localized = await tmdbFetch<TmdbDetails>(`/movie/${movie.tmdb_id}`, { language: "si-LK" });
+          overview = await translateOverviewToSinhala(overview, localized.overview);
+        } catch {
+          overview = await translateOverviewToSinhala(overview);
+        }
+      }
+      await query(
+        "UPDATE media SET title=$1, overview=$2, updated_at=NOW() WHERE id=$3",
+        [title, overview || null, movie.id],
+      );
+      updated++;
+    } catch (error) {
+      console.error("Unable to update existing movie:", movie.tmdb_id, error);
+      failed++;
+    }
+  }
+  return {
+    updated, failed, nextOffset: offset + rows.length,
+    total: Number(totalRows[0]?.count || 0),
+    done: rows.length < batchSize || offset + rows.length >= Number(totalRows[0]?.count || 0),
+  };
+}
+
 export async function importTmdbSeason(tvId: number, seasonNumber: number, parentMediaId: string) {
   const season = await tmdbFetch<TmdbDetails & { episodes?: { id: number; name: string; overview?: string; still_path: string | null; air_date?: string; episode_number: number; vote_average?: number; runtime?: number }[] }>(`/tv/${tvId}/season/${seasonNumber}`);
   const seasonId = await upsertMedia({
