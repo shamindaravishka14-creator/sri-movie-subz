@@ -5,6 +5,10 @@
  <linearGradient id="white" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff"/><stop offset="1" stop-color="#cbd9ee"/></linearGradient>
  <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 </defs>
+<style>
+ @import url('https://fonts.googleapis.com/css2?family=Days+One&amp;display=swap');
+ .brand-name{font-family:'Days One',sans-serif;font-size:46px;font-weight:400;letter-spacing:0}
+</style>
 <g transform="translate(14 15)">
  <circle cx="70" cy="70" r="61" fill="#0b1a32" stroke="url(#blue)" stroke-width="8"/>
  <circle cx="70" cy="70" r="43" fill="none" stroke="#4dbdff" stroke-opacity=".42" stroke-width="2"/>
@@ -15,10 +19,10 @@
  <circle cx="70" cy="70" r="7" fill="#eaf8ff"/>
  <path d="M112 112l17 17-25 23-16-17" fill="url(#blue)"/>
 </g>
-<g font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="53" letter-spacing="0">
- <text x="164" y="88" fill="url(#white)">𝗦𝗥𝗜</text>
- <text x="270" y="88" fill="url(#blue)">𝗠𝗢𝗩𝗜𝗘</text>
- <text x="469" y="88" fill="url(#white)">𝗖𝗔𝗙𝗘</text>
+<g class="brand-name">
+ <text x="164" y="94" fill="url(#white)">SRI</text>
+ <text x="260" y="94" fill="url(#blue)">MOVIE</text>
+ <text x="445" y="94" fill="url(#white)">CAFE</text>
 </g>
 <path d="M166 108H735" stroke="url(#blue)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
 <text x="167" y="143" font-family="Arial, Helvetica, sans-serif" font-size="17" letter-spacing="1.1" fill="#dceaff">ʙᴇꜱᴛ ꜱɪɴʜᴀʟᴀ ꜱᴜʙᴛɪᴛʟᴇꜱ ꜰʀᴇᴇ ᴅᴏᴡɴʟᴏᴀᴅ</text>
