@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Film, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
 
 export async function SiteHeader() {
@@ -9,7 +9,9 @@ export async function SiteHeader() {
       {settings.announcement ? <div className="announcement">{settings.announcement}</div> : null}
       <header className="site-header">
         <div className="header-inner">
-          <Link href="/" className="brand"><span className="brand-icon"><Film size={19} /></span><span>{settings.site_name || "SRI MOVIE CAFE"}<small>THE CINEMA EXPERIENCE</small></span></Link>
+          <Link href="/" className="brand" aria-label="SRI MOVIE CAFE Home">
+            <img src="/sri-movie-cafe-logo.svg" alt="SRI MOVIE CAFE — Best Sinhala Subtitles Free Download" className="brand-logo" />
+          </Link>
           <nav className="main-nav">
             <Link href="/">Home</Link><Link href="/movies">Movies</Link><Link href="/tvshows">TV Shows</Link><Link href="/top-imdb">Top IMDb</Link><Link href="/ratings">Ratings</Link><Link href="/requests">Requests</Link>
           </nav>
