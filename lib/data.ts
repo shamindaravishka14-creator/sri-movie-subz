@@ -40,6 +40,13 @@ export async function searchLocalMedia(term: string): Promise<Media[]> {
 }
 
 export async function getSiteSettings() {
-  if (!databaseReady()) return { site_name: "SRI MOVIE CAFE", site_tagline: "Your world of movies and series", announcement: "" };
-  try { const rows = await query<{ key: string; value: string }>("SELECT key,value FROM site_settings"); return Object.fromEntries(rows.map((row) => [row.key, row.value])) as { site_name: string; site_tagline: string; announcement: string }; } catch { return { site_name: "SRI MOVIE CAFE", site_tagline: "Your world of movies and series", announcement: "" }; }
+  const fallback = { site_name: "SRI MOVIE CAFE", site_tagline: "Your world of movies and series", announcement: "", has_logo: false, has_favicon: false };
+  if (!databaseReady()) return fallback;
+  try {
+    const rows = await query<{ key: string; value: string }>("SELECT key,value FROM site_settings WHERE key NOT IN ('logo_data','favicon_data')");
+    const settings = Object.fromEntries(rows.map((row) => [row.key, row.value])) as Record<string, string>;
+    const assets = await query<{ key: string }>("SELECT key FROM site_settings WHERE key IN ('logo_data','favicon_data')");
+    const keys = new Set(assets.map((row) => row.key));
+    return { ...fallback, ...settings, has_logo: keys.has("logo_data"), has_favicon: keys.has("favicon_data") };
+  } catch { return fallback; }
 }

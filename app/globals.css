@@ -90,3 +90,24 @@ body { min-width: 0; }
 .brand-logo{display:block;width:270px;height:auto;max-height:none;object-fit:contain;object-position:left center;filter:drop-shadow(0 3px 12px rgba(35,139,255,.13))}
 @media(max-width:1150px){.brand-logo{width:235px}}
 @media(max-width:650px){.brand-logo{width:205px;max-height:none}}
+
+
+/* Admin brand image uploads */
+.settings-assets{max-width:none;margin-bottom:16px}
+.settings-section-heading h2{font:800 19px Manrope,sans-serif;margin:5px 0}
+.settings-section-heading p{color:var(--muted);font-size:10px;margin:4px 0 18px}
+.settings-asset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.settings-asset-card{min-width:0;padding:16px;border:1px solid var(--line);border-radius:11px;background:rgba(7,11,18,.55);display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.settings-asset-title{display:flex;align-items:center;gap:8px;color:var(--accent-2);font-size:12px}
+.settings-asset-title strong{color:var(--text)}
+.settings-logo-preview{width:100%;height:116px;display:grid;place-items:center;padding:12px;border:1px dashed rgba(255,255,255,.15);border-radius:9px;background:#080c13;overflow:hidden}
+.settings-logo-preview img{width:100%;height:100%;object-fit:contain}
+.settings-logo-preview span,.settings-favicon-preview span{font-size:10px;color:var(--muted-2)}
+.settings-favicon-preview{width:116px;height:116px;display:grid;place-items:center;padding:12px;border:1px dashed rgba(255,255,255,.15);border-radius:9px;background:#080c13}
+.settings-favicon-preview img{width:100%;height:100%;object-fit:contain}
+.settings-hint{font-size:9px;color:var(--muted);margin:0}
+.settings-hint strong{color:#dce5f3}
+.settings-file-label{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#0b1018;color:#cbd5e1;font-size:10px;font-weight:700;cursor:pointer}
+.settings-file-label input{display:block;margin-top:8px;padding:0;border:0;background:transparent;font-size:10px}
+.settings-asset-card .button{margin-top:2px}
+@media(max-width:650px){.settings-asset-grid{grid-template-columns:minmax(0,1fr)}.settings-asset-card{padding:13px}.settings-logo-preview{height:100px}}

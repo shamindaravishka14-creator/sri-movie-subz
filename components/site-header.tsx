@@ -4,13 +4,14 @@ import { getSiteSettings } from "@/lib/data";
 
 export async function SiteHeader() {
   const settings = await getSiteSettings();
+  const logoSrc = settings.has_logo ? "/api/site-assets/logo" : "/sri-movie-cafe-brand.svg?v=2";
   return (
     <>
       {settings.announcement ? <div className="announcement">{settings.announcement}</div> : null}
       <header className="site-header">
         <div className="header-inner">
           <Link href="/" className="brand" aria-label="SRI MOVIE CAFE Home">
-            <img src="/sri-movie-cafe-brand.svg?v=2" alt="SRI MOVIE CAFE — Best Sinhala Subtitles Free Download" className="brand-logo" />
+            <img src={logoSrc} alt="SRI MOVIE CAFE" className="brand-logo" />
           </Link>
           <nav className="main-nav">
             <Link href="/">Home</Link><Link href="/movies">Movies</Link><Link href="/tvshows">TV Shows</Link><Link href="/top-imdb">Top IMDb</Link><Link href="/ratings">Ratings</Link><Link href="/requests">Requests</Link>
