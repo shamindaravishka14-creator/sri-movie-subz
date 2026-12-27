@@ -12,7 +12,7 @@ export async function getHomeData() {
   if (!databaseReady()) return { randomMovies: [] as Media[], featured: [] as Media[], movies: [] as Media[], tv: [] as Media[] };
   try {
     const [randomMovies, featured, movies, tv] = await Promise.all([
-      query<Media>("SELECT * FROM media WHERE status='published' AND type='movie' AND backdrop_path IS NOT NULL ORDER BY RANDOM() LIMIT 6"),
+      query<Media>("SELECT * FROM media WHERE status='published' AND type='movie' ORDER BY RANDOM() LIMIT 6"),
       query<Media>("SELECT * FROM media WHERE status='published' AND featured=true ORDER BY updated_at DESC LIMIT 5"),
       getMediaList("movie", 12, "latest"), getMediaList("tv", 12, "latest"),
     ]);
