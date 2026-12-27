@@ -25,7 +25,7 @@ export default async function HomePage() {
                 <span className="home-slider-shade" />
                 <span className="home-slider-info">
                   <strong>{movie.title}</strong>
-                  <small>{movie.release_date ? movie.release_date.slice(0, 4) : " "}{Number(movie.vote_average || 0) > 0 ? <> <i>·</i> <Star size={11} fill="currentColor" /> {Number(movie.vote_average).toFixed(1)}</> : null}</small>
+                  <small>{typeof movie.release_date === "string" ? movie.release_date.slice(0, 4) : movie.release_date ? String(movie.release_date).slice(0, 4) : " "}{Number(movie.vote_average || 0) > 0 ? <> <i>·</i> <Star size={11} fill="currentColor" /> {Number(movie.vote_average).toFixed(1)}</> : null}</small>
                 </span>
                 <span className="home-slider-arrow"><ChevronRight size={16} /></span>
               </Link>
