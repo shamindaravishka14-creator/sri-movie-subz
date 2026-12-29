@@ -1,21 +1,42 @@
 "use client";
-import { useEffect, useState } from "react";
-export type AdConfig = { enabled: boolean; code: string; width: number; height: number };
-export function AdSlot({ ad, placement }: { ad?: AdConfig; placement: "home" | "poster" | "popup" }) {
-  const [showPopup, setShowPopup] = useState(false);
+import { useEffect, useRef } from "react";
+
+export type AdConfig = { enabled: boolean; code: string };
+
+export function AdSlot({ ad }: { ad?: AdConfig }) {
+  const hostRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    if (placement !== "popup" || !ad?.enabled || !ad.code) return;
-    let alreadyShown = false;
-    try { alreadyShown = window.sessionStorage.getItem("smc-popup-ad-shown") === "1"; } catch {}
-    if (alreadyShown) return;
-    const timer = window.setTimeout(() => {
-      setShowPopup(true);
-      try { window.sessionStorage.setItem("smc-popup-ad-shown", "1"); } catch {}
-    }, 7000);
-    return () => window.clearTimeout(timer);
-  }, [placement, ad?.enabled, ad?.code]);
+    const host = hostRef.current;
+    if (!host) return;
+    host.replaceChildren();
+    if (!ad?.enabled || !ad.code.trim()) return;
+
+    // Adsterra snippets often contain both external and inline scripts.
+    // Re-create script nodes so browsers execute them in their original order.
+    const parsed = new DOMParser().parseFromString(ad.code, "text/html");
+    const appendNode = (source: Node, parent: Node) => {
+      if (source instanceof HTMLScriptElement) {
+        const script = document.createElement("script");
+        for (const attribute of Array.from(source.attributes)) {
+          script.setAttribute(attribute.name, attribute.value);
+        }
+        if (!source.src) script.textContent = source.textContent;
+        if (source.src && !source.hasAttribute("async") && !source.hasAttribute("defer")) {
+          script.async = false;
+        }
+        parent.appendChild(script);
+        return;
+      }
+      const clone = source.cloneNode(false);
+      parent.appendChild(clone);
+      for (const child of Array.from(source.childNodes)) appendNode(child, clone);
+    };
+
+    for (const node of Array.from(parsed.body.childNodes)) appendNode(node, host);
+    return () => host.replaceChildren();
+  }, [ad?.enabled, ad?.code]);
+
   if (!ad?.enabled || !ad.code.trim()) return null;
-  const frame = <iframe className={`ad-frame ad-frame-${placement}`} title={`Advertisement - ${placement}`} srcDoc={`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:transparent}body{display:flex;align-items:center;justify-content:center}img,iframe{max-width:100%}</style></head><body>${ad.code}</body></html>`} sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox" referrerPolicy="strict-origin-when-cross-origin" />;
-  if (placement === "popup") return showPopup ? <div className="ad-popup-backdrop" role="dialog" aria-modal="true" aria-label="Advertisement"><div className="ad-popup-card"><div className="ad-popup-heading"><span>ADVERTISEMENT</span><button type="button" onClick={() => setShowPopup(false)} aria-label="Close advertisement">×</button></div><div className="ad-popup-frame" style={{ width: `min(${ad.width}px, calc(100vw - 48px))`, height: `min(${ad.height}px, calc(100vh - 130px))` }}>{frame}</div></div></div> : null;
-  return <div className={`ad-slot ad-slot-${placement}`} style={{ width: placement === "poster" ? "100%" : `min(100%, ${ad.width}px)`, height: ad.height, maxWidth: ad.width }}><span className="ad-slot-label">ADVERTISEMENT</span>{frame}</div>;
+  return <div ref={hostRef} className="adsterra-home-placement" aria-label="Advertisement" />;
 }
