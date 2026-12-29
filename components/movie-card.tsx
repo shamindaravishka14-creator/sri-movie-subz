@@ -19,5 +19,4 @@ export function MovieCard({ media, fullPageNavigation = false }: { media: Media;
     </>
   );
   return fullPageNavigation ? <a href={mediaPath(media)} className="movie-card">{content}</a> : <Link href={mediaPath(media)} className="movie-card">{content}</Link>;
-  );
 }
