@@ -12,7 +12,7 @@ export async function getHomeData() {
   if (!databaseReady()) return { randomMovies: [] as Media[], featured: [] as Media[], movies: [] as Media[], tv: [] as Media[] };
   try {
     const [randomMovies, featured, movies, tv] = await Promise.all([
-      query<Media>("SELECT m.*, EXISTS(SELECT 1 FROM media_links ml WHERE ml.media_id=m.id AND ml.kind='subtitle' AND ml.is_active=true AND ml.url IS NOT NULL AND ml.url<>'') AS has_subtitles FROM media m WHERE m.status='published' AND m.type='movie' ORDER BY RANDOM() LIMIT 6"),
+      query<Media>("SELECT m.*, EXISTS(SELECT 1 FROM media_links ml WHERE ml.media_id=m.id AND ml.kind='subtitle' AND ml.is_active=true AND ml.url IS NOT NULL AND ml.url<>'') AS has_subtitles FROM media m WHERE m.status='published' AND m.type IN ('movie','tv') ORDER BY RANDOM() LIMIT 10"),
       query<Media>("SELECT * FROM media WHERE status='published' AND featured=true ORDER BY updated_at DESC LIMIT 5"),
       getMediaList("movie", 12, "latest"), getMediaList("tv", 12, "latest"),
     ]);
