@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "server-only";
 import { query } from "@/lib/db";
+import { getSiteSettings } from "@/lib/data";
 import "./globals.css";
 import "./theme-overrides.css";
 import { SiteHeader } from "@/components/site-header";
@@ -34,8 +35,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><SiteHeader/><main className="site-main">{children}</main><SiteFooter/></body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const settings = await getSiteSettings();
+  return <html lang="en"><body>
+    {settings.custom_visual_css ? <style id="site-custom-visual-css">{settings.custom_visual_css}</style> : null}
+    <SiteHeader/><main className="site-main">{children}</main><SiteFooter/>
+  </body></html>;
 }
 
 export const viewport: Viewport = {
