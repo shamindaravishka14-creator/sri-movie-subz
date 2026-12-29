@@ -42,28 +42,28 @@
 @media(prefers-reduced-motion:reduce){.hero-slide-bg,.hero-slider-content,.poster-hover-brand,.poster-hover-brand img{transition:none;animation:none}}
 
 
-/* Align the uploaded brand logo with the search control */
+/* Balanced logo sizing, vertically centered with the search bar */
 .site-header .header-inner{align-items:center}
-.site-header .brand{height:38px;display:flex;align-items:center;align-self:center;flex:0 1 auto;min-width:0}
-.site-header .brand-logo{display:block;width:auto;height:38px;max-width:205px;max-height:38px;object-fit:contain;object-position:left center}
+.site-header .brand{height:46px;display:flex;align-items:center;align-self:center;flex:0 1 auto;min-width:0}
+.site-header .brand-logo{display:block;width:auto;height:46px;max-width:250px;max-height:46px;object-fit:contain;object-position:left center}
 .site-header .header-actions{align-self:center;align-items:center}
 .site-header .header-search{height:38px;align-self:center}
 .site-header .header-search button{height:38px}
 @media(max-width:900px){
-  .site-header .brand{height:36px}
-  .site-header .brand-logo{height:36px;max-height:36px;max-width:190px}
+  .site-header .brand{height:43px}
+  .site-header .brand-logo{height:43px;max-height:43px;max-width:225px}
 }
 @media(max-width:650px){
   .site-header .header-inner{align-items:center;flex-wrap:wrap}
-  .site-header .brand{height:33px;max-width:44%}
-  .site-header .brand-logo{height:33px;max-height:33px;max-width:100%}
+  .site-header .brand{height:40px;max-width:46%}
+  .site-header .brand-logo{height:40px;max-height:40px;max-width:100%}
   .site-header .header-actions{gap:7px}
   .site-header .header-search{height:36px}
   .site-header .header-search button{height:36px}
   .site-header .header-search input{width:clamp(64px,20vw,100px)}
 }
 @media(max-width:380px){
-  .site-header .brand-logo{height:30px;max-height:30px}
-  .site-header .brand{height:30px}
+  .site-header .brand-logo{height:36px;max-height:36px}
+  .site-header .brand{height:36px}
   .site-header .header-search input{width:64px}
 }
