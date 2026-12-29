@@ -40,3 +40,30 @@
 @media(max-width:900px){.header-inner{gap:14px}.theme-picker-trigger span{display:none}.theme-picker-trigger{width:37px;justify-content:center;padding:0}}
 @media(max-width:700px){.hero-slider{height:475px;min-height:475px;border-radius:13px}.hero-slider-content{padding:48px 20px 105px}.hero-slider-label{margin-top:29px}.hero-slider-content h1{font-size:clamp(32px,8.5vw,45px)}.hero-slider-meta{gap:8px}.hero-slider-pagination>div{gap:4px}.hero-slider-pagination button{width:10px}.hero-slider-pagination button.active{width:24px}}
 @media(prefers-reduced-motion:reduce){.hero-slide-bg,.hero-slider-content,.poster-hover-brand,.poster-hover-brand img{transition:none;animation:none}}
+
+
+/* Align the uploaded brand logo with the search control */
+.site-header .header-inner{align-items:center}
+.site-header .brand{height:38px;display:flex;align-items:center;align-self:center;flex:0 1 auto;min-width:0}
+.site-header .brand-logo{display:block;width:auto;height:38px;max-width:205px;max-height:38px;object-fit:contain;object-position:left center}
+.site-header .header-actions{align-self:center;align-items:center}
+.site-header .header-search{height:38px;align-self:center}
+.site-header .header-search button{height:38px}
+@media(max-width:900px){
+  .site-header .brand{height:36px}
+  .site-header .brand-logo{height:36px;max-height:36px;max-width:190px}
+}
+@media(max-width:650px){
+  .site-header .header-inner{align-items:center;flex-wrap:wrap}
+  .site-header .brand{height:33px;max-width:44%}
+  .site-header .brand-logo{height:33px;max-height:33px;max-width:100%}
+  .site-header .header-actions{gap:7px}
+  .site-header .header-search{height:36px}
+  .site-header .header-search button{height:36px}
+  .site-header .header-search input{width:clamp(64px,20vw,100px)}
+}
+@media(max-width:380px){
+  .site-header .brand-logo{height:30px;max-height:30px}
+  .site-header .brand{height:30px}
+  .site-header .header-search input{width:64px}
+}
