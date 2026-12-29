@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { getSiteSettings } from "@/lib/data";
+import { ThemeColorPicker } from "@/components/theme-color-picker";
 
 export async function SiteHeader() {
   const settings = await getSiteSettings();
@@ -18,6 +19,7 @@ export async function SiteHeader() {
           </nav>
           <div className="header-actions">
             <form action="/search" className="header-search"><input name="q" placeholder="Search titles..." aria-label="Search titles"/><button aria-label="Search"><Search size={17}/></button></form>
+            <ThemeColorPicker />
           </div>
         </div>
       </header>
