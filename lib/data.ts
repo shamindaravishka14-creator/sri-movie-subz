@@ -41,7 +41,7 @@ export async function searchLocalMedia(term: string): Promise<Media[]> {
 }
 
 export async function getSiteSettings() {
-  const fallback = { site_name: "SRI MOVIE CAFE", site_tagline: "Your world of movies and series", announcement: "", has_logo: false, has_favicon: false };
+  const fallback = { site_name: "SRI MOVIE CAFE", site_tagline: "Your world of movies and series", announcement: "", custom_visual_css: "", has_logo: false, has_favicon: false };
   if (!databaseReady()) return fallback;
   try {
     const rows = await query<{ key: string; value: string }>("SELECT key,value FROM site_settings WHERE key NOT IN ('logo_data','favicon_data')");
