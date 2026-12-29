@@ -1,19 +1,17 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { getHomeData, getAdSlots } from "@/lib/data";
+import { getHomeData } from "@/lib/data";
 import { MediaSection } from "@/components/media-section";
 import { HomeHeroSlider } from "@/components/home-hero-slider";
-import { AdSlot } from "@/components/ad-slot";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [data, ad] = await Promise.all([getHomeData(), getAdSlots()]);
+  const data = await getHomeData();
 
   return (
     <main className="simple-home">
       {data.randomMovies.length > 0 ? <HomeHeroSlider movies={data.randomMovies} /> : null}
-      {ad.enabled && ad.code ? <AdSlot ad={ad}/> : null}
 
       <section className="simple-welcome">
         <span className="simple-welcome-label">SRI MOVIE CAFE</span>
@@ -26,8 +24,8 @@ export default async function HomePage() {
       </section>
 
       <div className="simple-home-sections">
-        <MediaSection title="Latest Movies" eyebrow="NEWLY ADDED" items={data.movies} href="/movies"/>
-        <MediaSection title="Popular TV Shows" eyebrow="TV SERIES" items={data.tv} href="/tvshows"/>
+        <MediaSection title="Latest Movies" eyebrow="NEWLY ADDED" items={data.movies} href="/movies" />
+        <MediaSection title="Popular TV Shows" eyebrow="TV SERIES" items={data.tv} href="/tvshows" />
       </div>
     </main>
   );
