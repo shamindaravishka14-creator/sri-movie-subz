@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "server-only";
 import { query } from "@/lib/db";
-import { getAdSlots } from "@/lib/data";
-import { AdSlot } from "@/components/ad-slot";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -19,9 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
       const timestamp = new Date(rows[0].updated_at).getTime();
       if (Number.isFinite(timestamp)) version = String(timestamp);
     }
-  } catch {
-    // Keep the stable fallback URL if the settings database is unavailable.
-  }
+  } catch {}
 
   const faviconUrl = `/api/site-assets/favicon?v=${version}`;
   return {
@@ -35,9 +31,8 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const ads = await getAdSlots();
-  return <html lang="en"><body><SiteHeader/><main className="site-main">{children}</main><SiteFooter/><AdSlot ad={ads.popup} placement="popup"/></body></html>;
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body><SiteHeader/><main className="site-main">{children}</main><SiteFooter/></body></html>;
 }
 
 export const viewport: Viewport = {
