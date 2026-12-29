@@ -8,12 +8,12 @@ import { AdSlot } from "@/components/ad-slot";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [data, ads] = await Promise.all([getHomeData(), getAdSlots()]);
+  const [data, ad] = await Promise.all([getHomeData(), getAdSlots()]);
 
   return (
     <main className="simple-home">
       {data.randomMovies.length > 0 ? <HomeHeroSlider movies={data.randomMovies} /> : null}
-      {ads.home.enabled && ads.home.code ? <AdSlot ad={ads.home} placement="home"/> : null}
+      {ad.enabled && ad.code ? <AdSlot ad={ad}/> : null}
 
       <section className="simple-welcome">
         <span className="simple-welcome-label">SRI MOVIE CAFE</span>
@@ -26,8 +26,8 @@ export default async function HomePage() {
       </section>
 
       <div className="simple-home-sections">
-        <MediaSection title="Latest Movies" eyebrow="NEWLY ADDED" items={data.movies} href="/movies" posterAd={ads.poster}/>
-        <MediaSection title="Popular TV Shows" eyebrow="TV SERIES" items={data.tv} href="/tvshows" posterAd={ads.poster}/>
+        <MediaSection title="Latest Movies" eyebrow="NEWLY ADDED" items={data.movies} href="/movies"/>
+        <MediaSection title="Popular TV Shows" eyebrow="TV SERIES" items={data.tv} href="/tvshows"/>
       </div>
     </main>
   );
