@@ -5,6 +5,7 @@ import "./globals.css";
 import "./theme-overrides.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { NavigationProgress } from "@/components/navigation-progress";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><SiteHeader/><main className="site-main">{children}</main><SiteFooter/></body></html>;
+  return <html lang="en"><body><SiteHeader/><NavigationProgress/><main className="site-main">{children}</main><SiteFooter/></body></html>;
 }
 
 export const viewport: Viewport = {
