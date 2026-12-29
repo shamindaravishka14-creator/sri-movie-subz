@@ -2,26 +2,25 @@ import "server-only";
 import { databaseReady, query } from "@/lib/db";
 import type { Media, MediaLink, MediaType } from "@/lib/types";
 
-export type AdConfig = { enabled: boolean; code: string; width: number; height: number };
-export type AdSlots = { home: AdConfig; poster: AdConfig; popup: AdConfig };
-const emptyAd: AdConfig = { enabled: false, code: "", width: 728, height: 90 };
-export const emptyAdSlots: AdSlots = { home: { ...emptyAd }, poster: { ...emptyAd, width: 300, height: 100 }, popup: { ...emptyAd, width: PopupWidth(), height: PopupHeight() } };
-function PopupWidth(){ return 420; }
-function PopupHeight(){ return 320; }
+export type AdConfig = { enabled: boolean; code: string };
+export type AdSlots = AdConfig;
+export const emptyAdSlots: AdSlots = { enabled: false, code: "" };
 
 export async function getAdSlots(): Promise<AdSlots> {
   if (!databaseReady()) return emptyAdSlots;
   try {
     const rows = await query<{ value: string }>("SELECT value FROM site_settings WHERE key='ad_slots' LIMIT 1");
     if (!rows[0]?.value) return emptyAdSlots;
-    const saved = JSON.parse(rows[0].value) as Partial<AdSlots>;
-    const normalize = (slot: Partial<AdConfig> | undefined, fallback: AdConfig): AdConfig => ({
-      enabled: Boolean(slot?.enabled), code: typeof slot?.code === "string" ? slot.code.slice(0, 30000) : "",
-      width: Math.max(100, Math.min(1200, Number(slot?.width) || fallback.width)),
-      height: Math.max(50, Math.min(1200, Number(slot?.height) || fallback.height)),
-    });
-    return { home: normalize(saved.home, emptyAdSlots.home), poster: normalize(saved.poster, emptyAdSlots.poster), popup: normalize(saved.popup, emptyAdSlots.popup) };
-  } catch { return emptyAdSlots; }
+    const saved = JSON.parse(rows[0].value) as { enabled?: boolean; code?: string } | { home?: { enabled?: boolean; code?: string } };
+    // Read the old format too, so an existing saved home banner is not lost.
+    const legacy = "home" in saved ? saved.home : saved;
+    return {
+      enabled: Boolean(legacy?.enabled),
+      code: typeof legacy?.code === "string" ? legacy.code : "",
+    };
+  } catch {
+    return emptyAdSlots;
+  }
 }
 
 export async function getMediaList(type: MediaType, limit = 24, order: "latest" | "popular" | "rating" = "latest"): Promise<Media[]> {
