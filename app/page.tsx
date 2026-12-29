@@ -24,8 +24,8 @@ export default async function HomePage() {
       </section>
 
       <div className="simple-home-sections">
-        <MediaSection title="Latest Movies" eyebrow="NEWLY ADDED" items={data.movies} href="/movies" />
-        <MediaSection title="Popular TV Shows" eyebrow="TV SERIES" items={data.tv} href="/tvshows" />
+        <MediaSection title="Latest Movies" eyebrow="NEWLY ADDED" items={data.movies} href="/movies" fullPagePosters />
+        <MediaSection title="Popular TV Shows" eyebrow="TV SERIES" items={data.tv} href="/tvshows" fullPagePosters />
       </div>
     </main>
   );
