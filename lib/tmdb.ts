@@ -9,6 +9,7 @@ type TmdbDetails = {
   name?: string;
   original_title?: string;
   original_name?: string;
+  original_language?: string;
   overview?: string;
   tagline?: string;
   poster_path: string | null;
@@ -127,7 +128,7 @@ export async function importTmdbContent(type: "movie" | "tv", tmdbId: number) {
     runtime: details.runtime || details.episode_run_time?.[0], voteAverage: details.vote_average,
     voteCount: details.vote_count, popularity: details.popularity,
     imdbId: details.external_ids?.imdb_id || details.imdb_id,
-    metadata: { genres: details.genres || [], cast: details.credits?.cast || [], crew: details.credits?.crew || [], seasons: details.seasons || [], trailerKey: trailer?.key || null },
+    metadata: { original_language: details.original_language || null, genres: details.genres || [], cast: details.credits?.cast || [], crew: details.credits?.crew || [], seasons: details.seasons || [], trailerKey: trailer?.key || null },
   });
   if (trailer?.key) await query("UPDATE media SET trailer_key=$1 WHERE id=$2", [trailer.key, mediaId]);
   for (const genre of details.genres || []) {
