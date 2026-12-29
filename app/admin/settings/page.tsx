@@ -7,7 +7,7 @@ export default async function AdminSettingsPage() {
   await requireAdmin();
   const settings = await getSiteSettings();
   return <AdminShell>
-    <div className="admin-topline"><div><span className="eyebrow">SITE CUSTOMIZATION</span><h1>Website settings</h1><p>Upload your own header logo and browser icon, and update the website text.</p></div></div>
+    <div className="admin-topline"><div><span className="eyebrow">SITE CUSTOMIZATION</span><h1>Website settings</h1><p>Manage your website branding, announcements and site-wide visual effects.</p></div></div>
     <SettingsForm initial={settings}/>
     <div className="admin-note"><strong>Deployment environment</strong><span>TMDB API keys, Neon connection strings and admin passwords are configured in Vercel → Project → Settings → Environment Variables. They are intentionally not editable in this public-facing admin form.</span></div>
   </AdminShell>;
