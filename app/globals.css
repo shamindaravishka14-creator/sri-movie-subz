@@ -317,3 +317,11 @@ body { min-width: 0; }
 .ad-editor-section textarea:focus,.ad-size-fields input:focus{border-color:rgba(96,165,250,.65)}
 .ad-size-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:360px}
 @media(max-width:520px){.ad-editor-heading{flex-direction:column}.ad-size-fields{max-width:none}.ad-slot-home{margin:15px auto 22px}}
+
+/* Homepage Adsterra code: let the provider's own markup control its dimensions. */
+.adsterra-home-placement{display:block;width:100%;max-width:none;height:auto;min-height:0;overflow:visible;margin:20px 0 30px;padding:0;border:0;border-radius:0;background:transparent;text-align:center}
+.adsterra-home-placement>*{max-width:100%}
+.adsterra-home-placement iframe{max-width:100%}
+.ad-code-label{display:grid;gap:8px;color:#cbd5e1;font-size:10px;font-weight:800}
+.ad-code-label textarea{width:100%;min-height:220px;resize:vertical;border:1px solid var(--line);border-radius:8px;background:#0a101a;color:#e9edf4;padding:12px;outline:0;font:11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}
+.ad-code-label textarea:focus{border-color:rgba(96,165,250,.65)}
