@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import { Palette } from "lucide-react";
 
 const colors = [
+  { name: "Ocean Blue", value: "#60a5fa", light: "#93c5fd" },
   { name: "Cinema Red", value: "#ed1c2e", light: "#ff6874" },
-  { name: "Ocean Blue", value: "#3b82f6", light: "#93c5fd" },
   { name: "Violet", value: "#8b5cf6", light: "#c4b5fd" },
   { name: "Emerald", value: "#10b981", light: "#6ee7b7" },
   { name: "Gold", value: "#d6a640", light: "#f5d58a" },
