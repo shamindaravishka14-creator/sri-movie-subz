@@ -1,5 +1,5 @@
 /* SRI Movie Cafe cinematic red identity and user-selectable accent */
-:root{--accent:#ed1c2e;--accent-2:#ff6874}
+:root{--accent:#60a5fa;--accent-2:#93c5fd}
 .theme-color-picker{position:relative;flex:0 0 auto}
 .theme-picker-trigger{height:37px;display:flex;align-items:center;gap:7px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#10131b;color:var(--accent-2);font-size:10px;font-weight:800}
 .theme-picker-trigger:hover{border-color:var(--accent)}
