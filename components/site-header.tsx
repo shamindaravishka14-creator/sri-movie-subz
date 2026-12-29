@@ -5,7 +5,7 @@ import { ThemeColorPicker } from "@/components/theme-color-picker";
 
 export async function SiteHeader() {
   const settings = await getSiteSettings();
-  const logoSrc = "/sri-movie-cafe-logo.svg";
+  const logoSrc = settings.has_logo ? "/api/site-assets/logo" : "/sri-movie-cafe-brand.svg?v=2";
   return (
     <>
       {settings.announcement ? <div className="announcement">{settings.announcement}</div> : null}
