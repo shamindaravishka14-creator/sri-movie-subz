@@ -2,31 +2,6 @@ import "server-only";
 import { databaseReady, query } from "@/lib/db";
 import type { Media, MediaLink, MediaType } from "@/lib/types";
 
-export type AdConfig = { enabled: boolean; code: string };
-export type AdSlots = AdConfig;
-export const emptyAdSlots: AdSlots = { enabled: false, code: "" };
-
-export async function getAdSlots(): Promise<AdSlots> {
-  if (!databaseReady()) return emptyAdSlots;
-  try {
-    const rows = await query<{ value: string }>("SELECT value FROM site_settings WHERE key='ad_slots' LIMIT 1");
-    if (!rows[0]?.value) return emptyAdSlots;
-    const saved = JSON.parse(rows[0].value) as {
-      enabled?: boolean;
-      code?: string;
-      home?: { enabled?: boolean; code?: string };
-    };
-    // Read both the current flat format and the previous home-slot format.
-    const legacy = saved.home ?? saved;
-    return {
-      enabled: Boolean(legacy.enabled),
-      code: typeof legacy.code === "string" ? legacy.code : "",
-    };
-  } catch {
-    return emptyAdSlots;
-  }
-}
-
 export async function getMediaList(type: MediaType, limit = 24, order: "latest" | "popular" | "rating" = "latest"): Promise<Media[]> {
   if (!databaseReady()) return [];
   const orderBy = order === "popular" ? "popularity DESC NULLS LAST" : order === "rating" ? "vote_average DESC NULLS LAST" : "release_date DESC NULLS LAST, created_at DESC";
@@ -70,7 +45,7 @@ export async function getSiteSettings() {
   if (!databaseReady()) return fallback;
   try {
     const rows = await query<{ key: string; value: string }>("SELECT key,value FROM site_settings WHERE key NOT IN ('logo_data','favicon_data')");
-    const settings = Object.fromEntries(rows.filter(row => row.key !== "ad_slots").map((row) => [row.key, row.value])) as Record<string, string>;
+    const settings = Object.fromEntries(rows.map((row) => [row.key, row.value])) as Record<string, string>;
     const assets = await query<{ key: string }>("SELECT key FROM site_settings WHERE key IN ('logo_data','favicon_data')");
     const keys = new Set(assets.map((row) => row.key));
     return { ...fallback, ...settings, has_logo: keys.has("logo_data"), has_favicon: keys.has("favicon_data") };
