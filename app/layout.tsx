@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import "server-only";
 import { query } from "@/lib/db";
+import { getAdSlots } from "@/lib/data";
+import { AdSlot } from "@/components/ad-slot";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -33,8 +35,9 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><SiteHeader/><main className="site-main">{children}</main><SiteFooter/></body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const ads = await getAdSlots();
+  return <html lang="en"><body><SiteHeader/><main className="site-main">{children}</main><SiteFooter/><AdSlot ad={ads.popup} placement="popup"/></body></html>;
 }
 
 export const viewport: Viewport = {

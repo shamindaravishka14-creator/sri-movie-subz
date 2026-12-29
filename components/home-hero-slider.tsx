@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Play, Star } from "lucide-react";
+import { ChevronLeft, ChevronRight, Play, Star, Captions } from "lucide-react";
 import type { Media } from "@/lib/types";
 import { imageUrl, mediaPath } from "@/lib/format";
 
@@ -25,7 +25,7 @@ export function HomeHeroSlider({ movies }: { movies: Media[] }) {
         <span className="hero-slider-kicker"><i /> SRI MOVIE CAFE <b>•</b> MOVIE SPOTLIGHT</span>
         <span className="hero-slider-label">DISCOVER YOUR NEXT MOVIE</span>
         <h1>{movie.title}</h1>
-        <div className="hero-slider-meta">{year ? <span>{year}</span> : null}{rating > 0 ? <span className="hero-slider-rating"><Star size={13} fill="currentColor" /> {rating.toFixed(1)} / 10</span> : null}<span>Sinhala Subtitles</span></div>
+        <div className="hero-slider-meta">{year ? <span>{year}</span> : null}{rating > 0 ? <span className="hero-slider-rating"><Star size={13} fill="currentColor" /> {rating.toFixed(1)} / 10</span> : null}<span>{movie.has_subtitles ? <><Captions size={13}/> Subtitles available</> : "Sinhala Subtitles"}</span></div>
         {movie.overview ? <p>{movie.overview}</p> : <p>Find and download Sinhala subtitles for this movie.</p>}
         <div className="hero-slider-actions"><Link href={mediaPath(movie)}><Play size={15} fill="currentColor" /> FIND SUBTITLES</Link><Link className="hero-slider-secondary" href="/movies">BROWSE ALL MOVIES</Link></div>
       </div>

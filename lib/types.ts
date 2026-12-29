@@ -26,6 +26,7 @@ export type Media = {
   featured: boolean;
   trailer_key: string | null;
   metadata: Record<string, unknown>;
+  has_subtitles?: boolean;
   created_at?: string;
 };
 

@@ -282,3 +282,38 @@ body { min-width: 0; }
 .subtitle-download-button:hover{transform:translateY(-2px);filter:brightness(1.09);box-shadow:0 12px 32px rgba(37,99,235,.32),inset 0 1px 0 rgba(255,255,255,.3)}
 .subtitle-download-button span{white-space:nowrap}
 @media(max-width:520px){.subtitle-download-actions{display:grid;grid-template-columns:1fr}.subtitle-download-button{width:100%;box-sizing:border-box;min-height:46px}}
+
+
+/* Subtitle availability indicator on catalogue posters */
+.poster-subtitle-icon{position:absolute;z-index:3;right:9px;bottom:9px;width:29px;height:29px;display:grid;place-items:center;border:1px solid rgba(96,165,250,.55);border-radius:7px;background:rgba(5,12,24,.9);color:#93c5fd;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* Adsterra placements */
+.ad-slot{position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;margin:20px auto;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.07);border-radius:5px}
+.ad-slot-label{position:absolute;z-index:2;top:2px;left:5px;color:rgba(255,255,255,.38);font-size:6px;font-weight:800;letter-spacing:.12em;pointer-events:none}
+.ad-frame{display:block;width:100%;height:100%;border:0;background:transparent}
+.ad-slot-home{margin:22px auto 30px}
+.poster-wrap .ad-slot-poster{position:absolute;z-index:4;left:0;right:0;bottom:0;margin:0;width:100%!important;height:auto!important;max-width:none!important;min-height:44px;max-height:125px;border:0;border-radius:0;background:rgba(4,10,20,.88);backdrop-filter:blur(5px)}
+.ad-slot-poster .ad-frame{height:100%;min-height:44px}
+.ad-slot-poster .ad-slot-label{top:2px;left:4px}
+.ad-popup-backdrop{position:fixed;z-index:1000;inset:0;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.ad-popup-card{max-width:calc(100vw - 32px);padding:9px;border:1px solid rgba(255,255,255,.16);border-radius:12px;background:#101722;box-shadow:0 24px 90px rgba(0,0,0,.65)}
+.ad-popup-heading{height:27px;display:flex;align-items:center;justify-content:space-between;padding:0 2px 6px;color:#8793a5;font-size:8px;font-weight:900;letter-spacing:.16em}
+.ad-popup-heading button{width:25px;height:25px;border:1px solid rgba(255,255,255,.16);border-radius:50%;background:#202a39;color:#fff;font-size:19px;line-height:1}
+.ad-popup-frame{max-width:calc(100vw - 48px);max-height:calc(100vh - 130px);overflow:hidden;border-radius:5px;background:rgba(255,255,255,.03)}
+.ad-popup-frame iframe{width:100%;height:100%}
+.ads-manager-form{display:grid;gap:20px}
+.ads-manager-note{display:flex;align-items:flex-start;gap:13px;padding:16px;border:1px solid rgba(96,165,250,.22);border-radius:10px;background:rgba(96,165,250,.06);color:#93c5fd}
+.ads-manager-note>div{display:grid;gap:4px}
+.ads-manager-note strong{font-size:12px;color:#dceaff}
+.ads-manager-note span{font-size:10px;line-height:1.7;color:#aab8ca}
+.ad-editor-section{padding:20px 0;border-top:1px solid var(--line);display:grid;gap:14px}
+.ad-editor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:15px}
+.ad-editor-heading h2{margin:0;font:800 16px Manrope,sans-serif}
+.ad-editor-heading p{margin:5px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+.ad-enabled-toggle{display:flex;align-items:center;gap:7px;white-space:nowrap;color:#cbd5e1;font-size:10px;font-weight:800}
+.ad-enabled-toggle input{accent-color:#60a5fa;width:15px;height:15px}
+.ad-editor-section>label,.ad-size-fields label{display:grid;gap:7px;color:#cbd5e1;font-size:10px;font-weight:800}
+.ad-editor-section textarea,.ad-size-fields input{width:100%;border:1px solid var(--line);border-radius:8px;background:#0a101a;color:#e9edf4;padding:11px;outline:0;font-size:11px}
+.ad-editor-section textarea{resize:vertical;min-height:110px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;line-height:1.6}
+.ad-editor-section textarea:focus,.ad-size-fields input:focus{border-color:rgba(96,165,250,.65)}
+.ad-size-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:360px}
+@media(max-width:520px){.ad-editor-heading{flex-direction:column}.ad-size-fields{max-width:none}.ad-slot-home{margin:15px auto 22px}}
