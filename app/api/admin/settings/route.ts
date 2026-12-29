@@ -12,7 +12,8 @@ export async function POST(request: NextRequest) {
     }
     if (typeof body.custom_visual_css === "string") {
       const css = body.custom_visual_css.slice(0, 12000);
-      if (/<\\s*\\/?style|@import|expression\\s*\\(|javascript\\s*:/i.test(css) || /url\\s*\\(/i.test(css)) {
+      const lowerCss = css.toLowerCase();
+      if (lowerCss.includes("</style") || lowerCss.includes("@import") || lowerCss.includes("expression(") || lowerCss.includes("javascript:") || lowerCss.includes("url(")) {
         return NextResponse.json({ error: "Only plain CSS is allowed. HTML, JavaScript, imports and external URLs are blocked." }, { status: 400 });
       }
       await query("INSERT INTO site_settings(key,value,updated_at) VALUES('custom_visual_css',$1,NOW()) ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value,updated_at=NOW()", [css]);
