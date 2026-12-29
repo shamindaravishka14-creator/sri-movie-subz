@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "server-only";
 import { query } from "@/lib/db";
 import "./globals.css";
+import "./theme-overrides.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 
