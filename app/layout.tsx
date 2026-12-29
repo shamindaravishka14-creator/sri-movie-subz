@@ -21,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
     }
   } catch {}
 
-  const faviconUrl = \`/api/site-assets/favicon?v=\${version}\`;
+  const faviconUrl = "/api/site-assets/favicon?v=" + encodeURIComponent(version);
   return {
     title: { default: "SRI MOVIE CAFE", template: "%s | SRI MOVIE CAFE" },
     description: "Discover movies, TV shows, trailers and subtitle links at SRI MOVIE CAFE.",
