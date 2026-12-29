@@ -11,12 +11,16 @@ export async function getAdSlots(): Promise<AdSlots> {
   try {
     const rows = await query<{ value: string }>("SELECT value FROM site_settings WHERE key='ad_slots' LIMIT 1");
     if (!rows[0]?.value) return emptyAdSlots;
-    const saved = JSON.parse(rows[0].value) as { enabled?: boolean; code?: string } | { home?: { enabled?: boolean; code?: string } };
-    // Read the old format too, so an existing saved home banner is not lost.
-    const legacy = "home" in saved ? saved.home : saved;
+    const saved = JSON.parse(rows[0].value) as {
+      enabled?: boolean;
+      code?: string;
+      home?: { enabled?: boolean; code?: string };
+    };
+    // Read both the current flat format and the previous home-slot format.
+    const legacy = saved.home ?? saved;
     return {
-      enabled: Boolean(legacy?.enabled),
-      code: typeof legacy?.code === "string" ? legacy.code : "",
+      enabled: Boolean(legacy.enabled),
+      code: typeof legacy.code === "string" ? legacy.code : "",
     };
   } catch {
     return emptyAdSlots;
