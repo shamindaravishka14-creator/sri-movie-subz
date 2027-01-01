@@ -3,6 +3,9 @@ import { query } from "@/lib/db";
 
 const SITE_URL = "https://srimoviesubz.vercel.app";
 
+// Read the live published catalogue from Neon at request time.
+export const dynamic = "force-dynamic";
+
 type SitemapMedia = {
   type: "movie" | "tv" | "season" | "episode";
   slug: string;
