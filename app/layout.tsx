@@ -27,6 +27,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { default: "SRI MOVIE CAFE", template: "%s | SRI MOVIE CAFE" },
     description: "Discover movies, TV shows, trailers and subtitle links at SRI MOVIE CAFE.",
+    other: {
+      "google-site-verification": "jx560hQfdCkuFF_f1pEIb8SebsFZMtCzd4ohIWrcF-0",
+    },
     icons: {
       icon: [{ url: faviconUrl, type: "image/png", sizes: "512x512" }],
       shortcut: [{ url: faviconUrl, type: "image/png", sizes: "512x512" }],
