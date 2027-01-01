@@ -297,3 +297,12 @@ body { min-width: 0; }
 .adsterra-home-placement{width:auto;max-width:none;overflow:visible}
 .adsterra-home-placement>*{max-width:initial}
 .adsterra-home-placement iframe,.adsterra-home-placement img,.adsterra-home-placement ins{max-width:initial}
+
+/* Admin saved-link layout: keep long subtitle filenames inside their card. */
+.saved-link{grid-template-columns:34px minmax(0,1fr) auto;min-width:0}
+.saved-link-details{min-width:0;overflow:hidden}
+.saved-link strong{max-width:100%;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+.saved-link small{display:block;max-width:100%;white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+.saved-link-actions{display:flex;align-items:center;gap:6px}
+.link-form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+@media(max-width:520px){.saved-link{grid-template-columns:30px minmax(0,1fr);gap:9px}.saved-link-actions{grid-column:2;justify-content:flex-end}.saved-link small{font-size:8px}}
