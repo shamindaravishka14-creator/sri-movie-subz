@@ -39,7 +39,6 @@ export function HomeHeroSlider({ movies }: { movies: Media[] }) {
                 />
                 <span className="hero-simple-shade" aria-hidden="true" />
                 <span className="hero-simple-copy">
-                  <span className="hero-simple-added">Added</span>
                   <span className="hero-simple-title">{movie.title}</span>
                   <span className="hero-simple-meta">
                     <span>{typeof movie.release_date === "string" && movie.release_date ? movie.release_date.slice(0, 4) : "—"}</span>
