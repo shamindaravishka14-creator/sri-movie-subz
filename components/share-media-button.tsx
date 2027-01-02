@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Share2, Check, Link2 } from "lucide-react";
+import { Share2, Check } from "lucide-react";
 
 type Props = { title: string; description: string; url: string };
 
@@ -9,10 +9,11 @@ export function ShareMediaButton({ title, description, url }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
-    const shareData = { title, text: description, url };
+    // Share ONLY the URL. WhatsApp then fetches the page's Open Graph
+    // metadata and builds the rich poster preview card itself.
     try {
       if (navigator.share) {
-        await navigator.share(shareData);
+        await navigator.share({ url });
         return;
       }
       await navigator.clipboard.writeText(url);
