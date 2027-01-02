@@ -35,13 +35,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       title,
       description,
-      images: poster ? [{ url: poster, width: 780, height: 1170, alt: `${media.title} poster` }] : [],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: poster ? [poster] : [],
     },
   };
 }
@@ -64,7 +62,7 @@ export default async function SharedContentPage({ params }: Props) {
         <div className="detail-main">
           <div className="detail-poster"><img src={poster} alt={`${media.title} poster`} /></div>
           <div className="detail-copy">
-            <span className="eyebrow">SRI MOVIE CAFE · ${media.type === "movie" ? "MOVIE" : "TV SHOW"}</span>
+            <span className="eyebrow">SRI MOVIE CAFE · {media.type === "movie" ? "MOVIE" : "TV SHOW"}</span>
             <h1>{media.title}</h1>
             <div className="detail-meta"><span><Star size={15} fill="currentColor" /> {Number(media.vote_average || 0).toFixed(1)} TMDB</span><span>SINHALA SUBTITLES</span></div>
             {media.tagline ? <p className="detail-tagline">{media.tagline}</p> : null}
