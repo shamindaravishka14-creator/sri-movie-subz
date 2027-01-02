@@ -21,11 +21,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!media) return { title: "SRI MOVIE CAFE" };
 
   const url = `${SITE_URL}/content/${media.slug}`;
-  const poster = media.poster_path ? imageUrl(media.poster_path, "w780") : null;
+  const shareImage = `${url}/opengraph-image`;
   const title = `${media.title} | Sinhala Subtitles | SRI MOVIE CAFE`;
   const description = (media.overview || `Download Sinhala subtitles for ${media.title} at SRI MOVIE CAFE.`).replace(/\s+/g, " ").slice(0, 280);
 
   return {
+    metadataBase: new URL(SITE_URL),
     title,
     description,
     alternates: { canonical: url },
@@ -35,11 +36,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url,
       title,
       description,
+      images: [{
+        url: shareImage,
+        width: 1200,
+        height: 630,
+        alt: `${media.title} - SRI MOVIE CAFE`,
+      }],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
+      images: [shareImage],
     },
   };
 }
