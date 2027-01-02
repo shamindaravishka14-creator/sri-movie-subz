@@ -4,13 +4,13 @@ import { imageUrl, mediaPath, ratingOf, yearOf } from "@/lib/format";
 import type { Media } from "@/lib/types";
 
 export function MovieCard({ media, fullPageNavigation = false }: { media: Media; fullPageNavigation?: boolean }) {
-  const language = String(media.metadata?.original_language || media.metadata?.language || "").trim().toUpperCase();
+  const language = String(media.metadata?.original_language || media.metadata?.language || "en").trim().toUpperCase();
   const content = (
     <>
       <div className="poster-wrap">
         <img src={imageUrl(media.poster_path, "w342")} alt={`${media.title} poster`} loading="lazy"/>
         <span className="poster-rating"><Star size={12} fill="currentColor"/> {ratingOf(media)}</span>
-        {language ? <span className="poster-language" title="Original language">{language}</span> : null}
+        <span className="poster-language" title="Original language">{language}</span>
         <span className="poster-hover-brand" aria-hidden="true"><img src="/api/site-assets/logo" alt=""/></span>
         {media.has_subtitles ? <span className="poster-subtitle-icon" title="Subtitles available"><Captions size={17}/></span> : null}
         {media.featured ? <span className="featured-tag">FEATURED</span> : null}
