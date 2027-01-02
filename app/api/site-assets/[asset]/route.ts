@@ -12,11 +12,11 @@ export async function GET(_request: NextRequest, context: { params: Promise<{ as
     const value = rows[0]?.value || "";
     const match = value.match(/^data:image\/png;base64,([A-Za-z0-9+/=]+)$/);
     if (!match) return new NextResponse("Not found", { status: 404 });
-    const bytes = Buffer.from(match[1], "base64");
+    const mime = match[1];\n    const bytes = Buffer.from(match[2], "base64");
     const cacheControl = asset === "favicon"
       ? "public, max-age=31536000, immutable"
       : "no-store, max-age=0";
-    return new NextResponse(new Uint8Array(bytes), { headers: { "Content-Type": "image/png", "Cache-Control": cacheControl, "X-Content-Type-Options": "nosniff" } });
+    return new NextResponse(new Uint8Array(bytes), { headers: { "Content-Type": mime, "Cache-Control": cacheControl, "X-Content-Type-Options": "nosniff" } });
   } catch {
     return new NextResponse("Image unavailable", { status: 503 });
   }
