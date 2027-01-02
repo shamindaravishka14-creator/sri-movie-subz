@@ -23,15 +23,21 @@ export function HomeHeroSlider({ movies }: { movies: Media[] }) {
     <section className="hero-slider hero-slider-simple" aria-label="Featured movies and TV shows">
       <div className="hero-simple-viewport">
         <div className="hero-simple-track" style={{ transform: `translateX(-${active * 100}%)` }}>
-          {slides.map((movie) => (
-            <Link className="hero-simple-slide" href={mediaPath(movie)} key={movie.id} aria-label={`Find subtitles for ${movie.title}`}>
-              <img
-                src={imageUrl(movie.backdrop_path || movie.poster_path, "original")}
-                alt={movie.title}
-                fetchPriority="high"
-              />
-            </Link>
-          ))}
+          {slides.map((movie) => {
+            const isTv = movie.type === "tv";
+            return (
+              <Link className="hero-simple-slide" href={mediaPath(movie)} key={movie.id} aria-label={`Find subtitles for ${movie.title}`}>
+                <img
+                  src={imageUrl(movie.backdrop_path || movie.poster_path, "original")}
+                  alt={movie.title}
+                  fetchPriority="high"
+                />
+                <span className="hero-simple-shade" aria-hidden="true" />
+                <span className={`hero-simple-type ${isTv ? "tv" : "movie"}`}>{isTv ? "TV SHOW" : "MOVIE"}</span>
+                <span className="hero-simple-title">{movie.title}</span>
+              </Link>
+            );
+          })}
         </div>
       </div>
       {slides.length > 1 ? (
