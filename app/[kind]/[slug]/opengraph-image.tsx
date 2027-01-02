@@ -37,13 +37,14 @@ export default async function OpenGraphImage({ params }: Props) {
     } catch {}
   }
 
+  const posterDataUrl = poster ? `data:image/jpeg;base64,${btoa(String.fromCharCode(...new Uint8Array(poster)))}` : null;
   const year = media.release_date ? new Date(media.release_date).getFullYear() : "";
   const description = (media.overview || `Sinhala subtitles for ${media.title} at SRI MOVIE CAFE.`).replace(/\s+/g, " ").slice(0, 190);
 
   return new ImageResponse(
     <div style={{ width: "100%", height: "100%", display: "flex", background: "#101116", color: "#f7f7f7", padding: 42, gap: 42, fontFamily: "Arial" }}>
       <div style={{ width: 340, height: 546, display: "flex", borderRadius: 22, overflow: "hidden", background: "#252832", alignItems: "center", justifyContent: "center" }}>
-        {poster ? <img src={poster as unknown as string} width="340" height="546" style={{ width: "340px", height: "546px", objectFit: "cover" }} /> : <div style={{ fontSize: 32, color: "#aaa" }}>SRI MOVIE CAFE</div>}
+        {poster ? <img src={posterDataUrl!} width="340" height="546" style={{ width: "340px", height: "546px", objectFit: "cover" }} /> : <div style={{ fontSize: 32, color: "#aaa" }}>SRI MOVIE CAFE</div>}
       </div>
       <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 30 }}>
