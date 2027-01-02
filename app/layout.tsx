@@ -24,6 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 
   const faviconUrl = `/api/site-assets/favicon?v=${version}`;
+  const homeShareImage = "https://srimoviesubz.vercel.app/opengraph-image";
   return {
     metadataBase: new URL("https://srimoviesubz.vercel.app"),
     title: { default: "SRI MOVIE CAFE", template: "%s | SRI MOVIE CAFE" },
@@ -34,8 +35,14 @@ export async function generateMetadata(): Promise<Metadata> {
       title: "SRI MOVIE CAFE",
       description: "Discover movies, TV shows and Sinhala subtitles at SRI MOVIE CAFE.",
       url: "https://srimoviesubz.vercel.app",
+      images: [{ url: homeShareImage, width: 1200, height: 630, alt: "SRI MOVIE CAFE" }],
     },
-    twitter: { card: "summary_large_image", title: "SRI MOVIE CAFE", description: "Movies, TV shows and Sinhala subtitles." },
+    twitter: {
+      card: "summary_large_image",
+      title: "SRI MOVIE CAFE",
+      description: "Movies, TV shows and Sinhala subtitles.",
+      images: [homeShareImage],
+    },
     other: {
       "google-site-verification": "jx560hQfdCkuFF_f1pEIb8SebsFZMtCzd4ohIWrcF-0",
     },
