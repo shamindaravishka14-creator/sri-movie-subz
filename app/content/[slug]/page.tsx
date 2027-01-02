@@ -21,8 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!media) return { title: "SRI MOVIE CAFE" };
 
   const url = `${SITE_URL}/content/${media.slug}`;
-  const shareImage = `${url}/opengraph-image`;
-  const title = `${media.title} | Sinhala Subtitles | SRI MOVIE CAFE`;
+  // Use the original TMDB poster as the social preview image. Direct image URLs
+  // are more consistently fetched by WhatsApp and other link-preview crawlers.
+  const shareImage = media.poster_path ? imageUrl(media.poster_path, "w780") : `${SITE_URL}/opengraph-image`;
+  const title = `${media.title} | Sinhala Subtitles`;
   const description = (media.overview || `Download Sinhala subtitles for ${media.title} at SRI MOVIE CAFE.`).replace(/\s+/g, " ").slice(0, 280);
 
   return {
@@ -38,8 +40,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
       images: [{
         url: shareImage,
-        width: 1200,
-        height: 630,
+        width: media.poster_path ? 780 : 1200,
+        height: media.poster_path ? 1170 : 630,
         alt: `${media.title} - SRI MOVIE CAFE`,
       }],
     },
