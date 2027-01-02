@@ -24,7 +24,7 @@ export function SettingsForm({ initial }: { initial: Settings }) {
   function chooseAsset(kind: "logo" | "favicon", e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0] || null;
     if (!file) return;
-    if (!((file.type === "image/png" && file.name.toLowerCase().endsWith(".png")) || ((file.type === "image/jpeg" || file.type === "image/jpg") && /\\.(jpe?g)$/i.test(file.name)))) { setError("PNG, JPG හෝ JPEG image එකක් පමණක් තෝරන්න."); e.target.value = ""; return; }
+    const fileName = file.name.toLowerCase();\n    const validPng = file.type === "image/png" && fileName.endsWith(".png");\n    const validJpg = (file.type === "image/jpeg" || file.type === "image/jpg") && (fileName.endsWith(".jpg") || fileName.endsWith(".jpeg"));\n    if (!validPng && !validJpg) { setError("PNG, JPG හෝ JPEG image එකක් පමණක් තෝරන්න."); e.target.value = ""; return; }
     if (kind === "logo") { setLogo(file); setLogoPreview(URL.createObjectURL(file)); }
     else { setFavicon(file); setFaviconPreview(URL.createObjectURL(file)); }
     setError(""); setMessage("");
