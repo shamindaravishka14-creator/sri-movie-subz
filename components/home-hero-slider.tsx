@@ -38,14 +38,17 @@ export function HomeHeroSlider({ movies }: { movies: Media[] }) {
                   fetchPriority="high"
                 />
                 <span className="hero-simple-shade" aria-hidden="true" />
-                <span className={`hero-simple-type ${isTv ? "tv" : "movie"}`}>{isTv ? "TV SHOW" : "MOVIE"}</span>
                 <span className="hero-simple-copy">
+                  <span className="hero-simple-added">Added</span>
                   <span className="hero-simple-title">{movie.title}</span>
-                  {genres.length > 0 ? (
-                    <span className="hero-simple-genres">
-                      {genres.map((genre) => <span key={genre}>{genre}</span>)}
-                    </span>
-                  ) : null}
+                  <span className="hero-simple-meta">
+                    <span>{movie.release_date ? movie.release_date.slice(0, 4) : "—"}</span>
+                    <i>·</i>
+                    <span>{isTv ? "TV Show" : "Film"}</span>
+                    {typeof movie.metadata?.certification === "string" && movie.metadata.certification ? <><i>·</i><span>{movie.metadata.certification}</span></> : null}
+                    {Number(movie.vote_average) > 0 ? <><i>·</i><span className="hero-simple-rating">★ {Number(movie.vote_average).toFixed(1)}</span></> : null}
+                    {genres.slice(0, 2).map((genre) => <><i>·</i><span key={genre}>{genre}</span></>)}
+                  </span>
                   {overview ? <span className="hero-simple-overview">{overview}</span> : null}
                 </span>
               </Link>
