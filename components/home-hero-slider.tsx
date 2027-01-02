@@ -42,7 +42,7 @@ export function HomeHeroSlider({ movies }: { movies: Media[] }) {
                   <span className="hero-simple-added">Added</span>
                   <span className="hero-simple-title">{movie.title}</span>
                   <span className="hero-simple-meta">
-                    <span>{movie.release_date ? movie.release_date.slice(0, 4) : "—"}</span>
+                    <span>{typeof movie.release_date === "string" && movie.release_date ? movie.release_date.slice(0, 4) : "—"}</span>
                     <i>·</i>
                     <span>{isTv ? "TV Show" : "Film"}</span>
                     {typeof movie.metadata?.certification === "string" && movie.metadata.certification ? <><i>·</i><span>{movie.metadata.certification}</span></> : null}
