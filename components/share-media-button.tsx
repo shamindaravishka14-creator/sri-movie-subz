@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Share2, Copy, X, Send, Facebook, Linkedin, MessageCircle, Link2, MoreHorizontal } from "lucide-react";
+import { Share2, Copy, X, Send, Link2, MoreHorizontal } from "lucide-react";
 
 type Props = { title: string; description: string; url: string };
 
