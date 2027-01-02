@@ -486,3 +486,23 @@ body { min-width: 0; }
  .hero-slider-simple .hero-simple-overview{font-size:11px;line-height:1.45;-webkit-line-clamp:2}
 }
 @media(max-width:380px){.hero-slider-simple .hero-simple-copy{gap:5px}.hero-slider-simple .hero-simple-meta{gap:6px;font-size:8px}.hero-slider-simple .hero-simple-overview{font-size:10px}}
+
+
+/* Movie sharing platform picker */
+.share-picker-backdrop{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px)}
+.share-picker{width:min(100%,440px);max-height:min(88vh,700px);overflow-y:auto;padding:22px;border:1px solid rgba(148,190,235,.2);border-radius:20px;background:#0c1728;color:#f5f8ff;box-shadow:0 24px 80px rgba(0,0,0,.55)}
+.share-picker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.share-picker-heading span{font-size:10px;font-weight:800;letter-spacing:2px;color:#67b7ff}
+.share-picker-heading h2{margin:5px 0 0;font-size:23px;line-height:1.2;color:#fff}
+.share-picker-close{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.12);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;cursor:pointer}
+.share-picker-subtitle{margin:13px 0 18px;color:#a9bdd5;font-size:13px;line-height:1.45}
+.share-picker-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px 8px}
+.share-picker-grid button{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;padding:4px 2px;border:0;background:transparent;color:#e9f2ff;cursor:pointer}
+.share-picker-grid button b{font-size:10px;font-weight:600;text-align:center;white-space:nowrap}
+.share-app-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:16px;font-size:25px;font-weight:900;color:#fff;box-shadow:0 5px 16px rgba(0,0,0,.22)}
+.share-whatsapp{background:#20b85a}.share-facebook{background:#1877f2}.share-telegram{background:#229ed9}.share-x{background:#090909;border:1px solid #3b4655}.share-linkedin{background:#0a66c2}.share-reddit{background:#ff4500}.share-pinterest{background:#bd081c}.share-email{background:#52657d}
+.share-more-button,.share-copy-button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:46px;margin-top:18px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer}
+.share-more-button{border:1px solid rgba(125,185,240,.28);background:rgba(51,133,205,.13);color:#d9edff}
+.share-copy-button{margin-top:9px;border:0;background:#1675c8;color:white}
+.share-picker-note{margin:13px 4px 0;color:#8196af;font-size:10px;line-height:1.5;text-align:center}
+@media(max-width:380px){.share-picker{padding:18px}.share-picker-grid{gap:13px 4px}.share-app-icon{width:44px;height:44px;border-radius:14px}.share-picker-grid button b{font-size:9px}}
