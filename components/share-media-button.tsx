@@ -9,9 +9,7 @@ export function ShareMediaButton({ title, description, url }: Props) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const shareText = `${title} - Sinhala Subtitles | SRI MOVIE CAFE`;
   const encodedUrl = encodeURIComponent(url);
-  const encodedText = encodeURIComponent(shareText);
 
   async function copyLink() {
     try {
@@ -26,7 +24,7 @@ export function ShareMediaButton({ title, description, url }: Props) {
   async function shareMore() {
     if (navigator.share) {
       try {
-        await navigator.share({ title: shareText, text: description || shareText, url });
+        await navigator.share({ url });
       } catch (error) {
         if (error instanceof Error && error.name !== "AbortError") {
           await copyLink();
@@ -57,18 +55,18 @@ export function ShareMediaButton({ title, description, url }: Props) {
             </div>
             <p className="share-picker-subtitle">{title}</p>
             <div className="share-picker-grid">
-              <button type="button" onClick={() => openShare(`https://wa.me/?text=${encodeURIComponent(shareText + "\n" + url)}`)}><span className="share-app-icon share-whatsapp">W</span><b>WhatsApp</b></button>
+              <button type="button" onClick={() => openShare(`https://wa.me/?text=${encodedUrl}`)}><span className="share-app-icon share-whatsapp">W</span><b>WhatsApp</b></button>
               <button type="button" onClick={() => openShare(`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`)}><span className="share-app-icon share-facebook">f</span><b>Facebook</b></button>
-              <button type="button" onClick={() => openShare(`https://t.me/share/url?url=${encodedUrl}&text=${encodedText}`)}><span className="share-app-icon share-telegram"><Send size={22} /></span><b>Telegram</b></button>
-              <button type="button" onClick={() => openShare(`https://twitter.com/intent/tweet?text=${encodedText}&url=${encodedUrl}`)}><span className="share-app-icon share-x">𝕏</span><b>X / Twitter</b></button>
+              <button type="button" onClick={() => openShare(`https://t.me/share/url?url=${encodedUrl}`)}><span className="share-app-icon share-telegram"><Send size={22} /></span><b>Telegram</b></button>
+              <button type="button" onClick={() => openShare(`https://twitter.com/intent/tweet?url=${encodedUrl}`)}><span className="share-app-icon share-x">𝕏</span><b>X / Twitter</b></button>
               <button type="button" onClick={() => openShare(`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`)}><span className="share-app-icon share-linkedin">in</span><b>LinkedIn</b></button>
-              <button type="button" onClick={() => openShare(`https://www.reddit.com/submit?url=${encodedUrl}&title=${encodedText}`)}><span className="share-app-icon share-reddit">r/</span><b>Reddit</b></button>
-              <button type="button" onClick={() => openShare(`https://pinterest.com/pin/create/button/?url=${encodedUrl}&description=${encodedText}`)}><span className="share-app-icon share-pinterest">P</span><b>Pinterest</b></button>
-              <button type="button" onClick={() => openShare(`mailto:?subject=${encodedText}&body=${encodeURIComponent(shareText + "\n" + url)}`)}><span className="share-app-icon share-email">✉</span><b>Email</b></button>
+              <button type="button" onClick={() => openShare(`https://www.reddit.com/submit?url=${encodedUrl}`)}><span className="share-app-icon share-reddit">r/</span><b>Reddit</b></button>
+              <button type="button" onClick={() => openShare(`https://pinterest.com/pin/create/button/?url=${encodedUrl}`)}><span className="share-app-icon share-pinterest">P</span><b>Pinterest</b></button>
+              <button type="button" onClick={() => openShare(`mailto:?body=${encodedUrl}`)}><span className="share-app-icon share-email">✉</span><b>Email</b></button>
             </div>
             <button type="button" className="share-more-button" onClick={shareMore}><MoreHorizontal size={19} /> More apps on this device</button>
             <button type="button" className="share-copy-button" onClick={copyLink}><Link2 size={17} /> {copied ? "Link copied!" : "Copy movie link"} <Copy size={16} /></button>
-            <p className="share-picker-note">The movie link is included in the share message. It won't be sent as a separate message.</p>
+            <p className="share-picker-note">Only the movie link is shared. The preview title and poster come from the movie page.</p>
           </section>
         </div>
       ) : null}
