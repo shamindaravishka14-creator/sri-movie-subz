@@ -72,7 +72,7 @@ export function SettingsForm({ initial }: { initial: Settings }) {
         <div className="settings-asset-card">
           <div className="settings-asset-title"><ImageIcon size={18}/><strong>Favicon</strong></div>
           <div className="settings-favicon-preview">{faviconPreview || hasFavicon ? <img src={faviconPreview || "/api/site-assets/favicon"} alt="Favicon preview"/> : <span>Icon</span>}</div>
-          <p className="settings-hint">PNG only · Exact size: <strong>512 × 512 px</strong> · Max 512 KB</p>
+          <p className="settings-hint">PNG / JPG · Exact size: <strong>512 × 512 px</strong> · Max 512 KB</p>
           <label className="settings-file-label">Choose Favicon PNG / JPG<input type="file" accept="*/*" onChange={(e) => chooseAsset("favicon", e)}/></label>
           {favicon ? <small>{favicon.name}</small> : null}
           <button type="button" className="button button-primary" disabled={!favicon || assetBusy !== null} onClick={() => uploadAsset("favicon")}>{assetBusy === "favicon" ? <LoaderCircle className="spin" size={16}/> : <Upload size={16}/>} Upload Favicon</button>
