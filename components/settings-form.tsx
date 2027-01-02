@@ -24,7 +24,7 @@ export function SettingsForm({ initial }: { initial: Settings }) {
   function chooseAsset(kind: "logo" | "favicon", e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0] || null;
     if (!file) return;
-    if (file.type !== "image/png") { setError("PNG image එකක් පමණක් upload කරන්න."); e.target.value = ""; return; }
+    if (file.type !== "image/png" || !file.name.toLowerCase().endsWith(".png")) { setError("PNG image එකක් පමණක් upload කරන්න."); e.target.value = ""; return; }
     if (kind === "logo") { setLogo(file); setLogoPreview(URL.createObjectURL(file)); }
     else { setFavicon(file); setFaviconPreview(URL.createObjectURL(file)); }
     setError(""); setMessage("");
@@ -65,7 +65,7 @@ export function SettingsForm({ initial }: { initial: Settings }) {
           <div className="settings-asset-title"><ImageIcon size={18}/><strong>Header Logo</strong></div>
           <div className="settings-logo-preview">{logoPreview || hasLogo ? <img src={logoPreview || "/api/site-assets/logo"} alt="Header logo preview"/> : <span>Logo preview</span>}</div>
           <p className="settings-hint">PNG only · Exact size: <strong>760 × 180 px</strong> · Max 1.5 MB</p>
-          <label className="settings-file-label">Choose Logo PNG<input type="file" accept="image/png,.png" onChange={(e) => chooseAsset("logo", e)}/></label>
+          <label className="settings-file-label">Choose Logo PNG<input type="file" accept=".png" onChange={(e) => chooseAsset("logo", e)}/></label>
           {logo ? <small>{logo.name}</small> : null}
           <button type="button" className="button button-primary" disabled={!logo || assetBusy !== null} onClick={() => uploadAsset("logo")}>{assetBusy === "logo" ? <LoaderCircle className="spin" size={16}/> : <Upload size={16}/>} Upload Header Logo</button>
         </div>
@@ -73,7 +73,7 @@ export function SettingsForm({ initial }: { initial: Settings }) {
           <div className="settings-asset-title"><ImageIcon size={18}/><strong>Favicon</strong></div>
           <div className="settings-favicon-preview">{faviconPreview || hasFavicon ? <img src={faviconPreview || "/api/site-assets/favicon"} alt="Favicon preview"/> : <span>Icon</span>}</div>
           <p className="settings-hint">PNG only · Exact size: <strong>512 × 512 px</strong> · Max 512 KB</p>
-          <label className="settings-file-label">Choose Favicon PNG<input type="file" accept="image/png,.png" onChange={(e) => chooseAsset("favicon", e)}/></label>
+          <label className="settings-file-label">Choose Favicon PNG<input type="file" accept=".png" onChange={(e) => chooseAsset("favicon", e)}/></label>
           {favicon ? <small>{favicon.name}</small> : null}
           <button type="button" className="button button-primary" disabled={!favicon || assetBusy !== null} onClick={() => uploadAsset("favicon")}>{assetBusy === "favicon" ? <LoaderCircle className="spin" size={16}/> : <Upload size={16}/>} Upload Favicon</button>
         </div>
