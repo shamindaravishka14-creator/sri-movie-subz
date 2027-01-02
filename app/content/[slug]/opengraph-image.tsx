@@ -17,7 +17,7 @@ export default async function OpenGraphImage({ params }: Props) {
   const settings = await getSiteSettings();
   const logo = settings.has_logo ? "https://srimoviesubz.vercel.app/api/site-assets/logo" : null;
   const poster = media.poster_path ? imageUrl(media.poster_path, "w780") : null;
-  const synopsis = (media.overview || `Sinhala subtitles for ${media.title} at SRI MOVIE CAFE.`).replace(/\\s+/g, " ").slice(0, 230);
+  const synopsis = (media.overview || `Sinhala subtitles for ${media.title} at SRI MOVIE CAFE.`).replace(/\s+/g, " ").slice(0, 230);
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "row", padding: 42, gap: 42, background: "linear-gradient(125deg, #061225 0%, #102b4d 58%, #071426 100%)", color: "#ffffff" }}>
