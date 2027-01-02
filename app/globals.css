@@ -334,3 +334,17 @@ body { min-width: 0; }
   .hero-simple-dots button.is-active{width:18px}
 }
 @media(prefers-reduced-motion:reduce){.hero-simple-track,.hero-simple-dots button{transition:none}}
+
+
+/* Movie title and media type labels inside the 16:9 slider poster */
+.hero-simple-slide{position:relative;isolation:isolate}
+.hero-simple-slide img{position:relative;z-index:-2}
+.hero-simple-shade{position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,0))}
+.hero-simple-type{position:absolute;left:clamp(12px,2.5vw,28px);top:clamp(12px,2.5vw,26px);display:inline-flex;align-items:center;padding:7px 11px;border-radius:5px;background:rgba(12,20,34,.78);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;backdrop-filter:blur(8px)}
+.hero-simple-type.tv{background:rgba(37,99,235,.86);border-color:rgba(147,197,253,.55)}
+.hero-simple-type.movie{background:rgba(15,23,42,.82)}
+.hero-simple-title{position:absolute;left:clamp(14px,3vw,32px);right:clamp(14px,3vw,32px);bottom:clamp(14px,3vw,30px);color:#fff;font-size:clamp(17px,3.1vw,34px);font-weight:850;line-height:1.15;letter-spacing:-.025em;text-shadow:0 2px 12px rgba(0,0,0,.65);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:700px){
+  .hero-simple-type{top:10px;left:10px;padding:5px 8px;font-size:8px}
+  .hero-simple-title{left:12px;right:12px;bottom:12px;font-size:clamp(14px,4.5vw,21px)}
+}
