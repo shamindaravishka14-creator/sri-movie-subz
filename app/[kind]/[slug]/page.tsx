@@ -21,7 +21,7 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const media=await getMediaBySlug(type,slug);
   if(!media)return {title:"SRI MOVIE CAFE"};
   const url=`${SITE_URL}${mediaPath(media)}`;
-  const title=`${media.title} Sinhala Subtitles | SRI MOVIE CAFE`;
+  const title=`${media.title} Sinhala Subtitles`;
   const description=(media.overview||`Download Sinhala subtitles for ${media.title} at SRI MOVIE CAFE.`).replace(/\\s+/g," ").slice(0,300);
   const poster=imageUrl(media.poster_path,"w780");
   return {
@@ -34,13 +34,13 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
       title,
       description,
       siteName:"SRI MOVIE CAFE",
-      images:[{url:poster,width:780,height:1170,alt:`${media.title} poster`}],
+      images:[{url:`${url}/opengraph-image`,width:1200,height:630,alt:`${media.title} poster and details`}],
     },
     twitter:{
       card:"summary_large_image",
       title,
       description,
-      images:[poster],
+      images:[`${url}/opengraph-image`],
     },
   };
 }
