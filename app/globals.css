@@ -306,3 +306,31 @@ body { min-width: 0; }
 .saved-link-actions{display:flex;align-items:center;gap:6px}
 .link-form-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
 @media(max-width:520px){.saved-link{grid-template-columns:30px minmax(0,1fr);gap:9px}.saved-link-actions{grid-column:2;justify-content:flex-end}.saved-link small{font-size:8px}}
+
+
+/* Simple 16:9 poster slider */
+.hero-slider-simple{
+  height:auto!important;
+  min-height:0!important;
+  padding:0!important;
+  overflow:hidden;
+  border:0!important;
+  border-radius:12px;
+  background:transparent!important;
+  margin:0 0 30px!important;
+}
+.hero-simple-viewport{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;background:#101827}
+.hero-simple-track{display:flex;width:100%;height:100%;transition:transform .65s cubic-bezier(.22,.7,.25,1);will-change:transform}
+.hero-simple-slide{display:block;flex:0 0 100%;width:100%;height:100%;overflow:hidden}
+.hero-simple-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-simple-dots{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px 0}
+.hero-simple-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:rgba(148,163,184,.42);cursor:pointer;transition:width .25s,background .25s}
+.hero-simple-dots button.is-active{width:22px;border-radius:8px;background:#60a5fa}
+@media(max-width:700px){
+  .hero-slider-simple{border-radius:8px;margin-bottom:23px!important}
+  .hero-simple-viewport{border-radius:8px}
+  .hero-simple-dots{gap:6px;padding-top:10px}
+  .hero-simple-dots button{width:6px;height:6px}
+  .hero-simple-dots button.is-active{width:18px}
+}
+@media(prefers-reduced-motion:reduce){.hero-simple-track,.hero-simple-dots button{transition:none}}
