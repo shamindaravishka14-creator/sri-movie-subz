@@ -9,32 +9,21 @@ export function ShareMediaButton({ title, description, url }: Props) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
-    // Share ONLY the URL. WhatsApp then fetches the page's Open Graph
-    // metadata and builds the rich poster preview card itself.
+    // Copy the rich-preview share URL so the user can paste it into WhatsApp.
+    // WhatsApp generates the Open Graph preview after the URL is pasted in chat.
     try {
-      if (navigator.share) {
-        await navigator.share({ url });
-        return;
-      }
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
-    } catch (error) {
-      if (error instanceof Error && error.name === "AbortError") return;
-      try {
-        await navigator.clipboard.writeText(url);
-        setCopied(true);
-        window.setTimeout(() => setCopied(false), 2200);
-      } catch {
-        window.prompt("Copy this link:", url);
-      }
+      window.setTimeout(() => setCopied(false), 2600);
+    } catch {
+      window.prompt("Copy this movie link and paste it into WhatsApp:", url);
     }
   }
 
   return (
-    <button type="button" className="button button-outline" onClick={share} aria-label={`Share ${title}`}>
+    <button type="button" className="button button-outline" onClick={share} aria-label={`Copy share link for ${title}`}>
       {copied ? <Check size={16} /> : <Share2 size={16} />}
-      {copied ? "Link copied" : "Share"}
+      {copied ? "Link copied — paste in WhatsApp" : "Share"}
     </button>
   );
 }
