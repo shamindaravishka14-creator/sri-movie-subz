@@ -49,7 +49,7 @@ export default async function OpenGraphImage({ params }: Props) {
       <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center", minWidth: 0 }}>
         <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 30 }}>
           <span style={{ fontSize: 34, fontWeight: 800 }}>SRI MOVIE <span style={{ color: "#e24b55" }}>CAFE</span></span>
-          <span style={{ fontSize: 17, letterSpacing: 4, color: "#aeb3c0" }}>{type === "movie" ? "MOVIE" : type === "tv" ? "TV SHOW" : type.toUpperCase()}</span>
+          <span style={{ fontSize: 17, letterSpacing: 4, color: "#aeb3c0" }}>{type === "movie" ? "MOVIE" : type === "tv" ? "TV SHOW" : (type || "movie").toUpperCase()}</span>
         </div>
         <div style={{ fontSize: 48, lineHeight: 1.12, fontWeight: 800, marginBottom: 24, display: "flex" }}>{media.title}</div>
         <div style={{ display: "flex", gap: 12, marginBottom: 26, color: "#c7cad2", fontSize: 22 }}>
