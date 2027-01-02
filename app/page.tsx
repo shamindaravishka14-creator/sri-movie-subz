@@ -14,12 +14,12 @@ export default async function HomePage() {
       {data.randomMovies.length > 0 ? <HomeHeroSlider movies={data.randomMovies} /> : null}
 
       <section className="simple-welcome">
-        <span className="simple-welcome-label">SRI MOVIE CAFE</span>
-        <h1>Find Sinhala Subtitles <span>in one place</span></h1>
-        <p>Search your favourite movies and TV shows, and download the subtitles you need.</p>
+        <span className="simple-welcome-label">YOUR SUBTITLE HUB</span>
+        <h1>Every Story, <span>in Sinhala.</span></h1>
+        <p>Discover Sinhala subtitles for the movies and TV shows you love.</p>
         <div className="simple-home-links">
-          <Link href="/movies">Browse Movies <ArrowRight size={15} /></Link>
-          <Link href="/tvshows">TV Shows <ArrowRight size={15} /></Link>
+          <Link href="/movies">Explore Movies <ArrowRight size={15} /></Link>
+          <Link href="/tvshows">Explore TV Shows <ArrowRight size={15} /></Link>
         </div>
       </section>
 
