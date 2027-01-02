@@ -23,7 +23,6 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
   const url=`${SITE_URL}${mediaPath(media)}`;
   const title=`${media.title} Sinhala Subtitles`;
   const description=(media.overview||`Download Sinhala subtitles for ${media.title} at SRI MOVIE CAFE.`).replace(/\\s+/g," ").slice(0,300);
-  const poster=imageUrl(media.poster_path,"w780");
   return {
     title,
     description,
