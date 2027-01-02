@@ -8,9 +8,9 @@ export async function GET(_request: NextRequest, context: { params: Promise<{ as
   const { asset } = await context.params;
   if (asset !== "logo" && asset !== "favicon") return new NextResponse("Not found", { status: 404 });
   try {
-    const rows = await query<{ value: string }>("SELECT value FROM site_settings WHERE key=$1 LIMIT 1", [`${asset}_data`]);
+    const rows = await query<{ value: string }>("SELECT value FROM site_settings WHERE key=$1 LIMIT 1", [asset + "_data"]);
     const value = rows[0]?.value || "";
-    const match = value.match(/^data:(image\\/(?:png|jpeg));base64,([A-Za-z0-9+/=]+)$/);
+    const match = value.match(/^data:(image\/(?:png|jpeg));base64,([A-Za-z0-9+/=]+)$/);
     if (!match) return new NextResponse("Not found", { status: 404 });
     const mime = match[1];
     const bytes = Buffer.from(match[2], "base64");
