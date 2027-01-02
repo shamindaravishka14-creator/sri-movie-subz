@@ -25,6 +25,11 @@ export function HomeHeroSlider({ movies }: { movies: Media[] }) {
         <div className="hero-simple-track" style={{ transform: `translateX(-${active * 100}%)` }}>
           {slides.map((movie) => {
             const isTv = movie.type === "tv";
+            const overview = movie.overview?.trim();
+            const rawGenres = movie.metadata?.genres ?? movie.metadata?.genre_names ?? movie.metadata?.genres_names;
+            const genres = Array.isArray(rawGenres)
+              ? rawGenres.map((genre) => typeof genre === "string" ? genre : genre && typeof genre === "object" && "name" in genre ? String(genre.name) : "").filter(Boolean).slice(0, 3)
+              : [];
             return (
               <Link className="hero-simple-slide" href={mediaPath(movie)} key={movie.id} aria-label={`Find subtitles for ${movie.title}`}>
                 <img
@@ -34,7 +39,15 @@ export function HomeHeroSlider({ movies }: { movies: Media[] }) {
                 />
                 <span className="hero-simple-shade" aria-hidden="true" />
                 <span className={`hero-simple-type ${isTv ? "tv" : "movie"}`}>{isTv ? "TV SHOW" : "MOVIE"}</span>
-                <span className="hero-simple-title">{movie.title}</span>
+                <span className="hero-simple-copy">
+                  <span className="hero-simple-title">{movie.title}</span>
+                  {genres.length > 0 ? (
+                    <span className="hero-simple-genres">
+                      {genres.map((genre) => <span key={genre}>{genre}</span>)}
+                    </span>
+                  ) : null}
+                  {overview ? <span className="hero-simple-overview">{overview}</span> : null}
+                </span>
               </Link>
             );
           })}
