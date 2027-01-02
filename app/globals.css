@@ -348,3 +348,18 @@ body { min-width: 0; }
   .hero-simple-type{top:10px;left:10px;padding:5px 8px;font-size:8px}
   .hero-simple-title{left:12px;right:12px;bottom:12px;font-size:clamp(14px,4.5vw,21px)}
 }
+
+
+/* Compact title, genre and description overlay for the homepage slider */
+.hero-simple-copy{position:absolute;left:clamp(14px,3vw,32px);right:clamp(14px,3vw,32px);bottom:clamp(14px,2.5vw,27px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:1}
+.hero-simple-copy .hero-simple-title{position:static;left:auto;right:auto;bottom:auto;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden;width:100%;font-size:clamp(17px,2.8vw,31px);line-height:1.15}
+.hero-simple-genres{display:flex;gap:6px;flex-wrap:wrap}
+.hero-simple-genres>span{padding:4px 8px;border:1px solid rgba(255,255,255,.35);border-radius:4px;background:rgba(15,23,42,.72);color:#eaf2ff;font-size:9px;font-weight:700;letter-spacing:.025em;backdrop-filter:blur(6px)}
+.hero-simple-overview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;max-width:760px;color:rgba(255,255,255,.88);font-size:clamp(10px,1.25vw,13px);line-height:1.5;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+@media(max-width:700px){
+ .hero-simple-copy{left:12px;right:12px;bottom:12px;gap:5px}
+ .hero-simple-copy .hero-simple-title{font-size:clamp(14px,4.2vw,20px)}
+ .hero-simple-genres{gap:4px}
+ .hero-simple-genres>span{padding:3px 6px;font-size:7px}
+ .hero-simple-overview{font-size:9px;line-height:1.35;-webkit-line-clamp:2}
+}
