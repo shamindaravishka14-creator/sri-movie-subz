@@ -10,9 +10,10 @@ export async function GET(_request: NextRequest, context: { params: Promise<{ as
   try {
     const rows = await query<{ value: string }>("SELECT value FROM site_settings WHERE key=$1 LIMIT 1", [`${asset}_data`]);
     const value = rows[0]?.value || "";
-    const match = value.match(/^data:image\/png;base64,([A-Za-z0-9+/=]+)$/);
+    const match = value.match(/^data:(image\\/(?:png|jpeg));base64,([A-Za-z0-9+/=]+)$/);
     if (!match) return new NextResponse("Not found", { status: 404 });
-    const mime = match[1];\n    const bytes = Buffer.from(match[2], "base64");
+    const mime = match[1];
+    const bytes = Buffer.from(match[2], "base64");
     const cacheControl = asset === "favicon"
       ? "public, max-age=31536000, immutable"
       : "no-store, max-age=0";
