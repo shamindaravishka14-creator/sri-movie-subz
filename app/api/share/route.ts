@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { query } from "@/lib/db";
-import { imageUrl, mediaPath } from "@/lib/format";
+import { mediaPath } from "@/lib/format";
 import { tmdbFetch } from "@/lib/tmdb";
 import type { Media, MediaType } from "@/lib/types";
 
@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
   const id = params.get("id");
   const rawType = params.get("type");
   const allowed: MediaType[] = ["movie", "tv"];
-  if (!id || !/^\\d+$/.test(id) || !rawType || !allowed.includes(rawType as MediaType)) {
+  if (!id || !/^\d+$/.test(id) || !rawType || !allowed.includes(rawType as MediaType)) {
     return new Response("Invalid share link", { status: 400 });
   }
 
@@ -43,7 +43,7 @@ export async function GET(request: NextRequest) {
 
   const tmdbTitle = tmdb.title || tmdb.name || `TMDB ${id}`;
   const title = `${tmdbTitle} Sinhala Subtitles | SRI MOVIE CAFE`;
-  const description = (tmdb.overview || `Download Sinhala subtitles for ${tmdbTitle} at SRI MOVIE CAFE.`).replace(/\\s+/g, " ").slice(0, 280);
+  const description = (tmdb.overview || `Download Sinhala subtitles for ${tmdbTitle} at SRI MOVIE CAFE.`).replace(/\s+/g, " ").slice(0, 280);
   const image = tmdb.poster_path
     ? `https://image.tmdb.org/t/p/w780${tmdb.poster_path}`
     : tmdb.backdrop_path
